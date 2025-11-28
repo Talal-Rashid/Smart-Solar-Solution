@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1075291403149",
+    "project_id": "smart-solar-solution-72497",
+    "storage_bucket": "smart-solar-solution-72497.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1075291403149:android:6c73d760430746b43743c4",
+        "android_client_info": {
+          "package_name": "com.example.myapplication"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAx03d5DA4Isd_VMk83HG52wi4MWpnthDc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

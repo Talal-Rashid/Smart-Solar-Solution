@@ -1,0 +1,9 @@
+[versions]
+core-ktx = "1.12.0"
+material = "1.11.0"
+firebase-auth = "22.1.1"
+
+[libraries]
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+material = { module = "com.google.android.material:material", version.ref = "material" }
+firebase-auth = { module = "com.google.firebase:firebase-auth-ktx", version.ref = "firebase-auth" }
