@@ -10,6 +10,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.firestore.*;
 import java.util.ArrayList;
+import android.content.Intent;
 
 public class AdminActivity extends AppCompatActivity {
 
@@ -18,10 +19,17 @@ public class AdminActivity extends AppCompatActivity {
     private ArrayList<User> pendingUserList; // Custom Model List
     private UserAdapter adapter;
 
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_admin);
+
+        // 1. Initialize the new "Manage Orders" Button
+        Button btnOrders = findViewById(R.id.btnViewOrders);
+        btnOrders.setOnClickListener(v -> {
+            startActivity(new Intent(AdminActivity.this, AdminOrderActivity.class));
+        });
 
         userListView = findViewById(R.id.userListView);
         db = FirebaseFirestore.getInstance();

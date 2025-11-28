@@ -27,6 +27,27 @@
         <activity android:name=".RegisterActivity" android:exported="true" />
         <activity android:name=".AdminActivity" android:exported="true" />
         <activity android:name=".HomeActivity" android:exported="true" />
+        <activity
+            android:name=".CalculatorActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity" />
+
+        <activity
+            android:name=".ShopActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity" />
+
+        <activity
+            android:name=".ServicesActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity" />
+
+        <activity
+            android:name=".OrdersActivity"
+            android:exported="false"
+            android:parentActivityName=".HomeActivity" />
+
+        <activity android:name=".AdminOrderActivity" android:exported="false" android:parentActivityName=".AdminActivity"/>
 
     </application>
 

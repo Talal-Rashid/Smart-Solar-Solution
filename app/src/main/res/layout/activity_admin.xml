@@ -8,6 +8,14 @@
     android:padding="20dp"
     tools:context=".AdminActivity">
 
+    <Button
+        android:id="@+id/btnViewOrders"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Manage Orders &amp; Requests"
+        android:backgroundTint="#FF9800"
+        android:layout_marginBottom="10dp"/>
+
     <TextView
         android:id="@+id/adminTitle"
         android:layout_width="wrap_content"
