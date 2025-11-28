@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@color/background_grey"
     android:padding="20dp">
 
     <LinearLayout
@@ -16,7 +16,7 @@
             android:text="Book a Service"
             android:textSize="24sp"
             android:textStyle="bold"
-            android:textColor="#2196F3"
+            android:textColor="@color/brand_primary"
             android:layout_marginBottom="20dp"/>
 
         <androidx.cardview.widget.CardView
@@ -59,8 +59,9 @@
                     android:layout_height="50dp"
                     android:background="#F0F0F0"
                     android:padding="10dp"
-                    android:hint="e.g. 12/12/2025"
-                    android:inputType="date"
+                    android:hint="Click to select date"
+                    android:focusable="false"
+                    android:clickable="true"
                     android:layout_marginBottom="16dp"/>
 
                 <TextView
@@ -95,7 +96,7 @@
                     android:minLines="3"
                     android:background="#F0F0F0"
                     android:padding="10dp"
-                    android:hint="Describe the issue (e.g. Inverter error 04)..."
+                    android:hint="Describe the issue..."
                     android:gravity="top"
                     android:layout_marginBottom="24dp"/>
 
@@ -104,8 +105,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="55dp"
                     android:text="Submit Request"
-                    android:backgroundTint="#2196F3"
-                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/brand_accent"
+                    android:textColor="@color/white"
                     android:textStyle="bold"/>
 
             </LinearLayout>

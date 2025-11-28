@@ -3,7 +3,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F5F5F5"
+    android:background="@color/background_grey"
     android:padding="16dp">
 
     <LinearLayout
@@ -17,7 +17,7 @@
             android:text="Solar Load Calculator"
             android:textSize="22sp"
             android:textStyle="bold"
-            android:textColor="#333333"
+            android:textColor="@color/black"
             android:layout_marginBottom="16dp"/>
 
         <androidx.cardview.widget.CardView
@@ -71,8 +71,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Calculate Requirements"
-                    android:backgroundTint="#FF9800"
-                    android:textColor="#FFFFFF"
+                    android:backgroundTint="@color/brand_accent"
+                    android:textColor="@color/white"
                     android:textStyle="bold"
                     android:layout_marginTop="10dp"/>
             </LinearLayout>
@@ -91,7 +91,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="20dp"
-                android:background="#E8F5E9">
+                android:background="@color/status_done_bg">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -99,16 +99,14 @@
                     android:text="Recommended System"
                     android:textStyle="bold"
                     android:textSize="18sp"
-                    android:textColor="#2E7D32"
+                    android:textColor="@color/status_done_text"
                     android:layout_marginBottom="10dp"/>
 
                 <TextView android:id="@+id/tvTotalLoad" android:text="Total Load: 0 Watts" android:textSize="16sp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:id="@+id/tvInverter" android:text="Required Inverter: 0 kW" android:textSize="16sp" android:layout_marginTop="5dp" android:textStyle="bold" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
                 <TextView android:id="@+id/tvBattery" android:text="Battery: 0 Ah" android:textSize="16sp" android:layout_marginTop="5dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
 
-                <View android:layout_width="match_parent" android:layout_height="1dp" android:background="#A5D6A7" android:layout_marginTop="10dp" android:layout_marginBottom="10dp"/>
-
-                <TextView android:id="@+id/tvCost" android:text="Est. Cost: PKR 0" android:textSize="20sp" android:textStyle="bold" android:textColor="#C62828" android:layout_gravity="end" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
+                <TextView android:id="@+id/tvCost" android:text="Est. Cost: PKR 0" android:textSize="20sp" android:textStyle="bold" android:textColor="@color/brand_primary" android:layout_gravity="end" android:layout_marginTop="10dp" android:layout_width="wrap_content" android:layout_height="wrap_content"/>
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>

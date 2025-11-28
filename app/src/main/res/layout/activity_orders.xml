@@ -3,14 +3,14 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#F5F5F5">
+    android:background="@color/background_grey">
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text="My Service Requests"
-        android:background="#9C27B0"
-        android:textColor="#FFFFFF"
+        android:background="@color/brand_primary"
+        android:textColor="@color/white"
         android:textSize="20sp"
         android:textStyle="bold"
         android:padding="20dp"/>

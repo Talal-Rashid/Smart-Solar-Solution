@@ -12,6 +12,46 @@ public class HomeActivity extends AppCompatActivity {
 
     private CardView cardCalculator, cardShop, cardServices, cardOrders;
     private TextView tvUsername;
+    // --- MENU LOGIC STARTS HERE ---
+
+    @Override
+    public boolean onCreateOptionsMenu(android.view.Menu menu) {
+        getMenuInflater().inflate(R.menu.home_menu, menu);
+        return true;
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(@androidx.annotation.NonNull android.view.MenuItem item) {
+        int id = item.getItemId();
+
+        if (id == R.id.action_profile) {
+            Toast.makeText(this, "Profile feature coming soon", Toast.LENGTH_SHORT).show();
+            return true;
+        }
+
+        if (id == R.id.action_about) {
+            // Show a simple dialog about the FYP
+            new androidx.appcompat.app.AlertDialog.Builder(this)
+                    .setTitle("Smart Solar Solution")
+                    .setMessage("Final Year Project\nDeveloped by Talal Rashid\nVersion 1.0")
+                    .setPositiveButton("OK", null)
+                    .show();
+            return true;
+        }
+
+        if (id == R.id.action_logout) {
+            // 1. Clear session (if using SharedPreferences/Firebase Auth)
+            // 2. Go back to Login
+            Intent intent = new Intent(HomeActivity.this, LoginActivity.class);
+            // These flags clear the "Back Stack" so the user can't press Back to get in again
+            intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
+            startActivity(intent);
+            finish();
+            return true;
+        }
+
+        return super.onOptionsItemSelected(item);
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
