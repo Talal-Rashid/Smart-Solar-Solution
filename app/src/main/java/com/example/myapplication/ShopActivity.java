@@ -1,5 +1,6 @@
 package com.example.myapplication;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,9 +22,6 @@ public class ShopActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        // Setup simple layout programmatically to avoid creating another XML file for the main container
-        // We just need a RecyclerView that fills the screen
         setContentView(R.layout.activity_shop);
 
         recyclerView = findViewById(R.id.recyclerView);
@@ -59,36 +57,41 @@ public class ShopActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
+            // 1. Get the Product for this row (THIS DEFINES 'p')
             Product p = list.get(position);
+
             holder.name.setText(p.getName());
             holder.desc.setText(p.getDescription());
             holder.price.setText(p.getPrice());
             holder.img.setImageResource(p.getImageResId());
 
+            // 2. Buy Button Logic (Save Order to Firestore)
             holder.btnBuy.setOnClickListener(v -> {
-                // 1. Create the Order Data
-                // We are cheating slightly: We save it to 'service_requests' so it shows up
-                // in your existing "My Orders" list automatically.
                 java.util.Map<String, Object> order = new java.util.HashMap<>();
-
-                // We prefix it with "ORDER:" so it looks distinct in the list
                 order.put("serviceType", "ORDER: " + p.getName());
 
-                // Auto-generate today's date
                 String today = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(new java.util.Date());
                 order.put("date", today);
-
                 order.put("status", "Pending");
-                order.put("address", "Home Address"); // Simplified for prototype
-                order.put("email", "current_user@email.com"); // Match the hardcoded email in OrdersActivity
+                order.put("address", "Home Address");
+                order.put("email", "current_user@email.com");
 
-                // 2. Save to Firestore
                 com.google.firebase.firestore.FirebaseFirestore.getInstance()
                         .collection("service_requests")
                         .add(order)
                         .addOnSuccessListener(ref ->
-                                Toast.makeText(ShopActivity.this, "Order Placed for " + p.getName(), Toast.LENGTH_SHORT).show()
+                                Toast.makeText(ShopActivity.this, "Order Placed!", Toast.LENGTH_SHORT).show()
                         );
+            });
+
+            // 3. Item Click Logic (Open Product Details)
+            // This is where 'p' is used to pass data to the next screen
+            holder.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(ShopActivity.this, ProductDetailActivity.class);
+                intent.putExtra("name", p.getName());
+                intent.putExtra("price", p.getPrice());
+                intent.putExtra("desc", p.getDescription());
+                startActivity(intent);
             });
         }
 

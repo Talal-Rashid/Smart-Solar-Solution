@@ -25,7 +25,8 @@ public class HomeActivity extends AppCompatActivity {
         int id = item.getItemId();
 
         if (id == R.id.action_profile) {
-            Toast.makeText(this, "Profile feature coming soon", Toast.LENGTH_SHORT).show();
+            // Open the Profile Activity
+            startActivity(new Intent(this, ProfileActivity.class));
             return true;
         }
 

@@ -69,7 +69,15 @@ public class LoginActivity extends AppCompatActivity {
                     }
 
                     // Check approval status
+                    // Check approval status
                     if ("approved".equals(status)) {
+                        // 1. SAVE USER EMAIL TO MEMORY
+                        getSharedPreferences("UserSession", MODE_PRIVATE)
+                                .edit()
+                                .putString("email", mail) // 'mail' is the variable holding the input email
+                                .apply();
+
+                        // 2. Go to Home
                         startActivity(new Intent(this, HomeActivity.class));
                         finish();
                     } else {

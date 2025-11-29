@@ -15,6 +15,7 @@
         android:theme="@style/Theme.MyApplication"
         tools:targetApi="31">
 
+        <activity android:name=".ProfileActivity" android:exported="false" android:parentActivityName=".HomeActivity"/>
         <!-- ✅ Set LoginActivity as the launcher for now -->
         <activity android:name=".LoginActivity" android:exported="true">
             <intent-filter>
@@ -49,6 +50,7 @@
 
         <activity android:name=".AdminOrderActivity" android:exported="false" android:parentActivityName=".AdminActivity"/>
 
+        <activity android:name=".ProductDetailActivity" android:exported="false" android:parentActivityName=".ShopActivity"/>
     </application>
 
 </manifest>
