@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 import org.junit.Test;
 

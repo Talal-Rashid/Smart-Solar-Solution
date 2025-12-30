@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 import android.content.Context;
 import android.os.Handler;

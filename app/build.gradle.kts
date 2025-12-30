@@ -11,11 +11,11 @@ android {
             excludes += "META-INF/LICENSE.md"
         }
     }
-    namespace = "com.example.myapplication"
+    namespace = "com.tr.smartsolar"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.myapplication"
+        applicationId = "com.tr.smartsolar"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

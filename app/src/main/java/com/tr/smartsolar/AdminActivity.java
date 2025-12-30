@@ -1,12 +1,11 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
-import androidx.annotation.NonNull;
-import androidx.annotation.Nullable;
+
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.firestore.*;
 import java.util.ArrayList;

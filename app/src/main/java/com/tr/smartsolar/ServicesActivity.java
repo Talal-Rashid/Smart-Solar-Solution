@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;

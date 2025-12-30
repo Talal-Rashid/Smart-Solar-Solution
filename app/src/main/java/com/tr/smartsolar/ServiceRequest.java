@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 public class ServiceRequest {
     public String serviceType;

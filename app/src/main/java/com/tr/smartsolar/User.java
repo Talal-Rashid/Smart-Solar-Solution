@@ -1,4 +1,4 @@
-package com.example.myapplication;
+package com.tr.smartsolar;
 
 public class User {
     private String firstName, lastName, phone, email, pinCode, address, city, type;
