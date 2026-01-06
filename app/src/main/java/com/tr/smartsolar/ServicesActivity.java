@@ -8,6 +8,7 @@ import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.Calendar;
 import java.util.HashMap;
 import java.util.Map;
+import com.google.firebase.auth.FirebaseAuth;
 
 public class ServicesActivity extends AppCompatActivity {
 
@@ -79,25 +80,27 @@ public class ServicesActivity extends AppCompatActivity {
             return;
         }
 
-        // Create Data Object
-        Map<String, Object> request = new HashMap<>();
-        request.put("serviceType", serviceType);
-        request.put("date", date);
-        request.put("address", address);
-        request.put("notes", notes);
-        request.put("status", "Pending");
-        // Ideally, get this from Intent or SharedPrefs. For now, hardcoded or generic:
-        request.put("email", "current_user@email.com");
+        // 1. Get the actual email from SharedPreferences (UserSession)
+        android.content.SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
+        String userEmail = prefs.getString("email", null);
 
-        // Save to Firestore
+        if (userEmail == null) {
+            Toast.makeText(this, "Error: User session not found. Please log in again.", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        // 2. Updated Constructor (Now with 6 parameters to include 'notes')
+        ServiceRequest request = new ServiceRequest(serviceType, date, "Pending", address, userEmail, notes);
+
+        // 3. Save to Firestore
         db.collection("service_requests")
                 .add(request)
                 .addOnSuccessListener(documentReference -> {
                     Toast.makeText(this, "Service Requested Successfully!", Toast.LENGTH_SHORT).show();
-                    finish(); // Go back to Home
+                    finish();
                 })
                 .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Failed to submit request.", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
                 });
     }
-}
+} // This curly brace closes the CLASS. Nothing should be below this.

@@ -98,7 +98,7 @@ public class AdminOrderActivity extends AppCompatActivity {
                         .update("status", "Completed")
                         .addOnSuccessListener(aVoid -> {
                             Toast.makeText(AdminOrderActivity.this, "Order Completed!", Toast.LENGTH_SHORT).show();
-                            req.status = "Completed"; // Update local list instantly
+                            req.setStatus("Completed"); // This uses the public setter method// Update local list instantly
                             notifyItemChanged(position);
 
                             // OPTIONAL: Send Email here (copy GMailSender code from AdminActivity if you want)

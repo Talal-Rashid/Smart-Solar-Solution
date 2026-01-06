@@ -66,21 +66,35 @@ public class ShopActivity extends AppCompatActivity {
             holder.img.setImageResource(p.getImageResId());
 
             // 2. Buy Button Logic (Save Order to Firestore)
+            // 2. Buy Button Logic (Save Order to Firestore)
             holder.btnBuy.setOnClickListener(v -> {
+                // 1. Get the actual email from SharedPreferences
+                android.content.SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
+                String userEmail = prefs.getString("email", null);
+
+                if (userEmail == null) {
+                    Toast.makeText(ShopActivity.this, "Please log in again", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
                 java.util.Map<String, Object> order = new java.util.HashMap<>();
                 order.put("serviceType", "ORDER: " + p.getName());
 
                 String today = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(new java.util.Date());
                 order.put("date", today);
                 order.put("status", "Pending");
-                order.put("address", "Home Address");
-                order.put("email", "current_user@email.com");
+                order.put("address", "Delivery to Home"); // You can change this later to ask for address
+                order.put("email", userEmail); // FIXED: Using the real email now!
+                order.put("notes", "Product Order from Shop"); // Added to match our ServiceRequest model
 
                 com.google.firebase.firestore.FirebaseFirestore.getInstance()
                         .collection("service_requests")
                         .add(order)
                         .addOnSuccessListener(ref ->
-                                Toast.makeText(ShopActivity.this, "Order Placed!", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(ShopActivity.this, "Order Placed Successfully!", Toast.LENGTH_SHORT).show()
+                        )
+                        .addOnFailureListener(e ->
+                                Toast.makeText(ShopActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
                         );
             });
 

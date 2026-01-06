@@ -15,6 +15,8 @@ import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.ArrayList;
 import java.util.List;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 public class OrdersActivity extends AppCompatActivity {
 
@@ -40,23 +42,28 @@ public class OrdersActivity extends AppCompatActivity {
     }
 
     private void fetchMyRequests() {
-        // Query for requests made by the "current user"
-        // (Matching the hardcoded email from ServicesActivity)
-        db.collection("service_requests")
-                .whereEqualTo("email", "current_user@email.com")
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    requestList.clear();
-                    if (queryDocumentSnapshots.isEmpty()) {
-                        Toast.makeText(this, "No service requests found.", Toast.LENGTH_SHORT).show();
-                    }
-                    for (DocumentSnapshot doc : queryDocumentSnapshots) {
-                        ServiceRequest req = doc.toObject(ServiceRequest.class);
-                        requestList.add(req);
-                    }
-                    adapter.notifyDataSetChanged();
-                })
-                .addOnFailureListener(e -> Toast.makeText(this, "Error loading data.", Toast.LENGTH_SHORT).show());
+        // 1. Get email from SharedPreferences instead of FirebaseAuth
+        android.content.SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
+        String userEmail = prefs.getString("email", null);
+
+        if (userEmail != null) {
+            // Use the email found in SharedPreferences
+            db.collection("service_requests")
+                    .whereEqualTo("email", userEmail)
+                    .get()
+                    .addOnSuccessListener(queryDocumentSnapshots -> {
+                        requestList.clear();
+                        for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                            ServiceRequest req = doc.toObject(ServiceRequest.class);
+                            requestList.add(req);
+                        }
+                        adapter.notifyDataSetChanged();
+                    })
+                    .addOnFailureListener(e -> Toast.makeText(this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show());
+        } else {
+            // This will now only show if SharedPreferences is empty
+            Toast.makeText(this, "Please log in to view orders.", Toast.LENGTH_SHORT).show();
+        }
     }
 
     // --- INNER ADAPTER ---
