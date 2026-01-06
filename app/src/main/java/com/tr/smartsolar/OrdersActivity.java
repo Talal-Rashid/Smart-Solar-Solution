@@ -80,19 +80,35 @@ public class OrdersActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull RequestViewHolder holder, int position) {
+            // 1. Entrance Animation (The "Heart" Logic)
+            holder.itemView.setAlpha(0f);
+            holder.itemView.setTranslationY(50f);
+            holder.itemView.animate()
+                    .alpha(1f)
+                    .translationY(0f)
+                    .setDuration(500)
+                    .setStartDelay(position * 60L)
+                    .start();
+
+            // 2. Data Binding
             ServiceRequest req = list.get(position);
             holder.type.setText(req.getServiceType());
-            holder.date.setText("Scheduled: " + req.getDate());
+            holder.date.setText("Requested: " + req.getDate());
             holder.address.setText(req.getAddress());
-            holder.status.setText(req.getStatus());
 
-            // Color coding the status
-            if ("Approved".equalsIgnoreCase(req.getStatus())) {
-                holder.status.setTextColor(Color.parseColor("#2E7D32")); // Green
-                holder.status.setBackgroundColor(Color.parseColor("#E8F5E9"));
+            // Set status in uppercase to match the modern badge style
+            String statusText = req.getStatus() != null ? req.getStatus().toUpperCase() : "PENDING";
+            holder.status.setText(statusText);
+
+            // 3. Modern Color Coding (Badge Style)
+            if ("Approved".equalsIgnoreCase(req.getStatus()) || "Completed".equalsIgnoreCase(req.getStatus())) {
+                // High-contrast Green Badge for success
+                holder.status.getBackground().setTint(Color.parseColor("#2E7D32"));
+                holder.status.setTextColor(Color.WHITE);
             } else {
-                holder.status.setTextColor(Color.parseColor("#F57C00")); // Orange
-                holder.status.setBackgroundColor(Color.parseColor("#FFF3E0"));
+                // Brand Solar Yellow for Pending/Processing
+                holder.status.getBackground().setTint(Color.parseColor("#F5A327"));
+                holder.status.setTextColor(Color.parseColor("#00035B")); // Dark Navy text for readability
             }
         }
 

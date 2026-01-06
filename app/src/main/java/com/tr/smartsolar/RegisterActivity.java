@@ -1,16 +1,19 @@
 package com.tr.smartsolar;
 
 import android.os.Bundle;
+import android.view.View; // Added import
 import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import com.google.firebase.firestore.FirebaseFirestore;
 
 public class RegisterActivity extends AppCompatActivity {
     private FirebaseFirestore db;
-    private RadioGroup userType; // Added missing declaration
+    private RadioGroup userType;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
+
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
         db = FirebaseFirestore.getInstance();
@@ -18,11 +21,17 @@ public class RegisterActivity extends AppCompatActivity {
         // Initialize RadioGroup
         userType = findViewById(R.id.userType);
 
+        // --- NEW LOGIC START ---
+        // Initialize "Back to Login" statement functionality
+        Button btnBackToLogin = findViewById(R.id.btnBackToLogin);
+        btnBackToLogin.setOnClickListener(v -> finish());
+        // --- NEW LOGIC END ---
+
         findViewById(R.id.registerButton).setOnClickListener(v -> registerUser());
     }
 
     private void registerUser() {
-        // 1. Collect form data
+        // Your existing data collection statements (unchanged)
         String mail = ((EditText)findViewById(R.id.email)).getText().toString().trim();
         String firstName = ((EditText)findViewById(R.id.firstName)).getText().toString().trim();
         String lastName = ((EditText)findViewById(R.id.lastName)).getText().toString().trim();
@@ -36,7 +45,6 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // Check user type
         int selectedId = userType.getCheckedRadioButtonId();
         if (selectedId == -1) {
             Toast.makeText(this, "Select user type", Toast.LENGTH_SHORT).show();
@@ -44,8 +52,7 @@ public class RegisterActivity extends AppCompatActivity {
         }
         String type = ((RadioButton)findViewById(selectedId)).getText().toString();
 
-        // 2. Create a Map to ensure EXACT field names
-        // This fixes the "pin" vs "pinCode" and the missing "status" issues
+        // Your existing Map logic (unchanged)
         java.util.Map<String, Object> userMap = new java.util.HashMap<>();
         userMap.put("firstName", firstName);
         userMap.put("lastName", lastName);
@@ -54,12 +61,10 @@ public class RegisterActivity extends AppCompatActivity {
         userMap.put("address", address);
         userMap.put("city", city);
         userMap.put("type", type);
+        userMap.put("pinCode", pinInput);
+        userMap.put("status", "pending");
 
-        // ⚠️ CRITICAL FIXES HERE:
-        userMap.put("pinCode", pinInput);   // Saved as "pinCode" to match LoginActivity
-        userMap.put("status", "pending");   // Saved as "pending" so Admin Panel sees it
-
-        // 3. Save to Firestore
+        // Your existing Firestore logic (unchanged)
         db.collection("pending_users").document(mail)
                 .set(userMap)
                 .addOnSuccessListener(aVoid -> {

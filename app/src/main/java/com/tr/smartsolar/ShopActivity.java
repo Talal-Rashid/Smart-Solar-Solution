@@ -1,17 +1,25 @@
 package com.tr.smartsolar;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.animation.DecelerateInterpolator;
 import android.widget.*;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
 public class ShopActivity extends AppCompatActivity {
 
@@ -22,8 +30,10 @@ public class ShopActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.activity_shop);
 
+        // Fix: Ensure this ID matches activity_shop.xml exactly
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
@@ -42,10 +52,8 @@ public class ShopActivity extends AppCompatActivity {
         productList.add(new Product("DC Wire 6mm", "Pure Copper high quality wire (per yard).", "PKR 450", android.R.drawable.ic_menu_gallery));
     }
 
-    // --- INNER ADAPTER CLASS ---
     class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
         private List<Product> list;
-
         public ProductAdapter(List<Product> list) { this.list = list; }
 
         @NonNull
@@ -57,7 +65,17 @@ public class ShopActivity extends AppCompatActivity {
 
         @Override
         public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
-            // 1. Get the Product for this row (THIS DEFINES 'p')
+            // --- ENTRANCE ANIMATION ---
+            holder.itemView.setAlpha(0f);
+            holder.itemView.setTranslationX(100f);
+            holder.itemView.animate()
+                    .alpha(1f)
+                    .translationX(0f)
+                    .setDuration(500)
+                    .setStartDelay(position * 80L)
+                    .setInterpolator(new DecelerateInterpolator())
+                    .start();
+
             Product p = list.get(position);
 
             holder.name.setText(p.getName());
@@ -65,11 +83,9 @@ public class ShopActivity extends AppCompatActivity {
             holder.price.setText(p.getPrice());
             holder.img.setImageResource(p.getImageResId());
 
-            // 2. Buy Button Logic (Save Order to Firestore)
-            // 2. Buy Button Logic (Save Order to Firestore)
+            // --- BUY ACTION (Firestore) ---
             holder.btnBuy.setOnClickListener(v -> {
-                // 1. Get the actual email from SharedPreferences
-                android.content.SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
+                SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
                 String userEmail = prefs.getString("email", null);
 
                 if (userEmail == null) {
@@ -77,29 +93,19 @@ public class ShopActivity extends AppCompatActivity {
                     return;
                 }
 
-                java.util.Map<String, Object> order = new java.util.HashMap<>();
+                Map<String, Object> order = new HashMap<>();
                 order.put("serviceType", "ORDER: " + p.getName());
-
-                String today = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault()).format(new java.util.Date());
-                order.put("date", today);
+                order.put("date", new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date()));
                 order.put("status", "Pending");
-                order.put("address", "Delivery to Home"); // You can change this later to ask for address
-                order.put("email", userEmail); // FIXED: Using the real email now!
-                order.put("notes", "Product Order from Shop"); // Added to match our ServiceRequest model
+                order.put("address", "Delivery to Home");
+                order.put("email", userEmail);
+                order.put("notes", "Product Order from Shop");
 
-                com.google.firebase.firestore.FirebaseFirestore.getInstance()
-                        .collection("service_requests")
-                        .add(order)
-                        .addOnSuccessListener(ref ->
-                                Toast.makeText(ShopActivity.this, "Order Placed Successfully!", Toast.LENGTH_SHORT).show()
-                        )
-                        .addOnFailureListener(e ->
-                                Toast.makeText(ShopActivity.this, "Error: " + e.getMessage(), Toast.LENGTH_SHORT).show()
-                        );
+                FirebaseFirestore.getInstance().collection("service_requests").add(order)
+                        .addOnSuccessListener(ref -> Toast.makeText(ShopActivity.this, "Order Placed Successfully!", Toast.LENGTH_SHORT).show());
             });
 
-            // 3. Item Click Logic (Open Product Details)
-            // This is where 'p' is used to pass data to the next screen
+            // --- NAVIGATION ---
             holder.itemView.setOnClickListener(v -> {
                 Intent intent = new Intent(ShopActivity.this, ProductDetailActivity.class);
                 intent.putExtra("name", p.getName());

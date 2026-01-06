@@ -1,15 +1,30 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.MyApplication" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <item name="colorPrimary">@color/brand_primary</item>
-        <item name="colorPrimaryVariant">@color/brand_primary_dark</item>
+
+    <style name="Theme.SmartSolar" parent="Theme.MaterialComponents.Light.DarkActionBar">
+        <item name="colorPrimary">@color/brand_blue</item>
+        <item name="colorPrimaryVariant">@color/brand_blue_dark</item>
         <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/brand_yellow</item>
+        <item name="android:windowBackground">@color/background_light</item>
+        <item name="colorSurface">@color/white</item>
+        <item name="android:statusBarColor">@color/brand_blue</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
 
-        <item name="colorSecondary">@color/brand_accent</item>
-        <item name="colorSecondaryVariant">@color/brand_accent</item>
-        <item name="colorOnSecondary">@color/black</item>
+    <style name="Theme.SmartSolar.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:statusBarColor">#12328C</item> <item name="android:windowLightStatusBar">false</item>
+    </style>
 
-        <item name="android:statusBarColor">@color/brand_primary_dark</item>
-
+    <style name="RegInput">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">56dp</item>
+        <item name="android:background">@drawable/input_field_bg</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textColorHint">#60FFFFFF</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
     </style>
 </resources>

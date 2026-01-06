@@ -1,61 +1,115 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:padding="20dp"
-    android:background="@color/white">
+    android:background="#00035B">
 
-    <ImageView
-        android:id="@+id/imgDetail"
+    <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="200dp"
-        android:src="@android:drawable/ic_menu_gallery"
-        app:tint="@color/dark_grey"/>
+        android:layout_height="match_parent"
+        android:fillViewport="true">
 
-    <TextView
-        android:id="@+id/tvDetailName"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Product Name"
-        android:textSize="26sp"
-        android:textStyle="bold"
-        android:textColor="@color/black"
-        android:layout_marginTop="20dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
 
-    <TextView
-        android:id="@+id/tvDetailPrice"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="PKR 0"
-        android:textSize="22sp"
-        android:textStyle="bold"
-        android:textColor="@color/brand_primary"
-        android:layout_marginTop="8dp"/>
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="350dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Description &amp; Specifications"
-        android:textStyle="bold"
-        android:layout_marginTop="20dp"/>
+                <ImageView
+                    android:id="@+id/imgDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:scaleType="centerCrop"
+                    android:src="@android:drawable/ic_menu_gallery" />
 
-    <TextView
-        android:id="@+id/tvDetailDesc"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Full details here..."
-        android:textSize="16sp"
-        android:layout_marginTop="8dp"
-        android:lineSpacingExtra="4dp"/>
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/gradient_overlay" />
+            </FrameLayout>
 
-    <Button
-        android:id="@+id/btnDetailBuy"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Add to Cart"
-        android:backgroundTint="@color/brand_accent"
-        android:layout_marginTop="30dp"/>
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="28dp"
+                android:layout_marginTop="-40dp"
+                android:background="@drawable/bottom_sheet_bg">
 
-</LinearLayout>
+                <TextView
+                    android:id="@+id/tvDetailName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Solar Panel 550W"
+                    android:textSize="32sp"
+                    android:fontFamily="sans-serif-light"
+                    android:textColor="#FFFFFF" />
+
+                <TextView
+                    android:id="@+id/tvDetailPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PKR 45,000"
+                    android:textSize="24sp"
+                    android:textStyle="bold"
+                    android:textColor="#F5A327"
+                    android:layout_marginTop="8dp" />
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:cardBackgroundColor="#1AFFFFFF">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="SPECIFICATIONS"
+                            android:textSize="12sp"
+                            android:letterSpacing="0.2"
+                            android:textColor="#F5A327"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvDetailDesc"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Mono-crystalline PERC technology with high efficiency. Weatherproof and durable for 25+ years."
+                            android:textSize="15sp"
+                            android:textColor="#FFFFFF"
+                            android:alpha="0.8"
+                            android:layout_marginTop="12dp"
+                            android:lineSpacingExtra="6dp" />
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <Button
+                    android:id="@+id/btnDetailBuy"
+                    android:layout_width="match_parent"
+                    android:layout_height="64dp"
+                    android:text="ADD TO CART"
+                    android:backgroundTint="#F5A327"
+                    android:textColor="#00035B"
+                    android:textStyle="bold"
+                    app:cornerRadius="20dp"
+                    android:layout_marginTop="32dp"
+                    android:elevation="8dp" />
+
+                <Space android:layout_width="match_parent" android:layout_height="40dp" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

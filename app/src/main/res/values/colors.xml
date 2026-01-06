@@ -1,16 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="brand_primary">#1565C0</color>      <color name="brand_primary_dark">#0D47A1</color> <color name="brand_accent">#FF9800</color>       <color name="black">#212121</color>
-    <color name="white">#FFFFFF</color>
-    <color name="background_grey">#F5F5F5</color>
-    <color name="charcoal">#37474F</color>
-    <color name="dark_grey">#757575</color>  <color name="status_pending">#F57C00</color>
-    <color name="status_pending_bg">#FFF3E0</color>
+    <color name="brand_blue">#00035B</color>       <color name="brand_yellow">#F5A327</color>     <color name="brand_blue_dark">#00023B</color>  <color name="black">#FF000000</color>
 
-    <color name="status_completed">#2E7D32</color>
-    <color name="status_done_text">#2E7D32</color> <color name="status_done_bg">#E8F5E9</color>   <color name="purple_200">@color/brand_primary</color>
-    <color name="purple_500">@color/brand_primary</color>
-    <color name="purple_700">@color/brand_primary_dark</color>
-    <color name="teal_200">@color/brand_accent</color>
-    <color name="teal_700">@color/brand_accent</color>
+    <color name="white">#FFFFFF</color>
+    <color name="off_white">#F9FAFB</color>
+    <color name="soft_grey_bg">#F1F3F6</color>
+    <color name="text_charcoal">#2D3436</color>
+    <color name="grey_outline">#D1D8E0</color>
+
+    <color name="status_pending">#F57C00</color>
+    <color name="status_pending_bg">#FFF3E0</color>
+    <color name="status_done">#2E7D32</color>
+    <color name="status_done_bg">#E8F5E9</color>
+
+    <color name="brand_primary">@color/brand_blue</color>
+    <color name="brand_primary_dark">@color/brand_blue_dark</color>
+    <color name="brand_accent">@color/brand_yellow</color>
+    <color name="background_grey">@color/soft_grey_bg</color>
+    <color name="background_light">@color/soft_grey_bg</color>
+    <color name="charcoal">@color/text_charcoal</color>
+    <color name="dark_grey">#636E72</color>
+    <color name="status_done_text">@color/status_done</color>
+    <color name="status_completed">@color/status_done</color>
+    <color name="input_fill">#F2F4F7</color>
 </resources>

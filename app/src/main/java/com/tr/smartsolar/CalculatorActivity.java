@@ -6,6 +6,7 @@ import android.widget.*;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 import java.text.NumberFormat;
+import java.util.Locale;
 
 public class CalculatorActivity extends AppCompatActivity {
 
@@ -30,7 +31,7 @@ public class CalculatorActivity extends AppCompatActivity {
         etLights = findViewById(R.id.etLights);
         etFridge = findViewById(R.id.etFridge);
         etAC = findViewById(R.id.etAC);
-        etTV = findViewById(R.id.etTV);
+        etTV = findViewById(R.id.etTV); // This was the missing line!
 
         tvTotalLoad = findViewById(R.id.tvTotalLoad);
         tvInverter = findViewById(R.id.tvInverter);
@@ -42,14 +43,12 @@ public class CalculatorActivity extends AppCompatActivity {
     }
 
     private void calculateSolar() {
-        // 1. Get User Input (helper method handles empty strings)
         int qtyFan = getQty(etFans);
         int qtyLight = getQty(etLights);
         int qtyFridge = getQty(etFridge);
         int qtyAC = getQty(etAC);
         int qtyTV = getQty(etTV);
 
-        // 2. Calculate Total Load (Watts)
         int totalWatts = (qtyFan * W_FAN) + (qtyLight * W_LIGHT) + (qtyFridge * W_FRIDGE) + (qtyAC * W_AC) + (qtyTV * W_TV);
 
         if (totalWatts == 0) {
@@ -57,42 +56,44 @@ public class CalculatorActivity extends AppCompatActivity {
             return;
         }
 
-        // 3. Logic: Inverter Sizing (Load + 25% Safety Margin)
-        // Example: 1000W load -> 1250W needed -> Round up to next kW size
+        // Logic: Inverter Sizing (Load + 25% Safety Margin)
         double requiredCapacity = totalWatts * 1.25;
         double inverterKW = Math.ceil(requiredCapacity / 1000.0);
-
-        // Ensure minimum 1kW
         if (inverterKW < 1) inverterKW = 1;
 
-        // 4. Logic: Battery Sizing (Assuming 2 Hour Backup on Batteries)
-        // Formula: (Watts * Hours) / 12V System = Ah
-        // Realistically, ACs run on Hybrid inverters, but this is a general estimate
+        // Logic: Battery Sizing (Watts * 2 Hours / 12V)
         int batteryAh = (int) ((totalWatts * 2) / 12);
 
-        // 5. Logic: Cost Estimation (PKR Market Rates - Nov 2025 Estimates)
+        // Logic: Cost Estimation
         long estimatedCost = calculateCost(inverterKW);
 
-        // 6. Display Results
+        // Display Results with cleaned-up strings
         tvTotalLoad.setText("Total Load: " + totalWatts + " Watts");
-        tvInverter.setText("Required System: " + inverterKW + " kW");
-        tvBattery.setText("Battery Bank: ~" + batteryAh + " Ah (for 2hr backup)");
-        tvCost.setText("Est. Cost: PKR " + NumberFormat.getIntegerInstance().format(estimatedCost));
+        tvInverter.setText("Required System: " + (int)inverterKW + " kW");
+        tvBattery.setText("Battery Bank: ~" + batteryAh + " Ah");
 
-        // Show the hidden card
-        resultCard.setVisibility(View.VISIBLE);
+        // Formatted Currency for PKR
+        tvCost.setText("PKR " + NumberFormat.getNumberInstance(Locale.US).format(estimatedCost));
+
+        // PREMIUM TOUCH: Smooth Fade-In Animation
+        if (resultCard.getVisibility() == View.GONE) {
+            resultCard.setAlpha(0f);
+            resultCard.setVisibility(View.VISIBLE);
+            resultCard.animate()
+                    .alpha(1f)
+                    .setDuration(600)
+                    .setListener(null);
+        }
     }
 
-    // Helper: Rough Cost Logic
     private long calculateCost(double kw) {
-        if (kw <= 1) return 180000;      // 1kW System
-        if (kw <= 3) return 450000;      // 3kW System
-        if (kw <= 5) return 850000;      // 5kW System
-        if (kw <= 10) return 1600000;    // 10kW System
-        return (long) (kw * 150000);     // General multiplier for larger systems
+        if (kw <= 1) return 180000;
+        if (kw <= 3) return 450000;
+        if (kw <= 5) return 850000;
+        if (kw <= 10) return 1600000;
+        return (long) (kw * 150000);
     }
 
-    // Helper: Parse Integer safely
     private int getQty(EditText et) {
         String val = et.getText().toString();
         if (val.isEmpty()) return 0;
