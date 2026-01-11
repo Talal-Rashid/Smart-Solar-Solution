@@ -1,136 +1,104 @@
 package com.tr.smartsolar;
 
-import android.content.Intent;
-import android.content.SharedPreferences;
 import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.*;
-import androidx.annotation.NonNull;
+import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestore;
-import java.text.SimpleDateFormat;
+import com.google.firebase.firestore.Query;
 import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 
 public class ShopActivity extends AppCompatActivity {
 
     private RecyclerView recyclerView;
     private ProductAdapter adapter;
     private List<Product> productList;
+    private FirebaseFirestore db;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        // Force Light Mode for consistent UI
         androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.activity_shop);
 
-        // Fix: Ensure this ID matches activity_shop.xml exactly
+        db = FirebaseFirestore.getInstance();
+
+        // 1. Setup RecyclerView
         recyclerView = findViewById(R.id.recyclerView);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
         productList = new ArrayList<>();
-        loadDummyData();
 
+        // 2. Initialize the Standalone Adapter
         adapter = new ProductAdapter(productList);
         recyclerView.setAdapter(adapter);
+
+        // 3. Category Chip Listeners
+        findViewById(R.id.catAll).setOnClickListener(v -> fetchProducts("All"));
+        findViewById(R.id.catPanels).setOnClickListener(v -> fetchProducts("Panels"));
+        findViewById(R.id.catInverters).setOnClickListener(v -> fetchProducts("Inverters"));
+        findViewById(R.id.catBatteries).setOnClickListener(v -> fetchProducts("Batteries"));
+        findViewById(R.id.catAcc).setOnClickListener(v -> fetchProducts("Accessories"));
+
+        // 4. Initial Load
+        fetchProducts("All");
     }
 
-    private void loadDummyData() {
-        productList.add(new Product("Longi Solar Panel 550W", "High efficiency Monocrystalline Perc.", "PKR 22,500", android.R.drawable.ic_menu_gallery));
-        productList.add(new Product("Inverex Inverter 3kW", "Hybrid Inverter with Wifi support.", "PKR 145,000", android.R.drawable.ic_menu_gallery));
-        productList.add(new Product("Phoenix Battery 200Ah", "Deep Cycle Lead Acid Battery.", "PKR 45,000", android.R.drawable.ic_menu_gallery));
-        productList.add(new Product("Solar Stand L2", "Galvanized Iron stand for 2 panels.", "PKR 8,500", android.R.drawable.ic_menu_gallery));
-        productList.add(new Product("DC Wire 6mm", "Pure Copper high quality wire (per yard).", "PKR 450", android.R.drawable.ic_menu_gallery));
-    }
-
-    class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.ProductViewHolder> {
-        private List<Product> list;
-        public ProductAdapter(List<Product> list) { this.list = list; }
-
-        @NonNull
-        @Override
-        public ProductViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_product, parent, false);
-            return new ProductViewHolder(v);
+    private void fetchProducts(String category) {
+        Query query;
+        if (category.equals("All")) {
+            query = db.collection("products");
+        } else {
+            query = db.collection("products").whereEqualTo("category", category);
         }
 
-        @Override
-        public void onBindViewHolder(@NonNull ProductViewHolder holder, int position) {
-            // --- ENTRANCE ANIMATION ---
-            holder.itemView.setAlpha(0f);
-            holder.itemView.setTranslationX(100f);
-            holder.itemView.animate()
-                    .alpha(1f)
-                    .translationX(0f)
-                    .setDuration(500)
-                    .setStartDelay(position * 80L)
-                    .setInterpolator(new DecelerateInterpolator())
-                    .start();
+        query.get().addOnSuccessListener(queryDocumentSnapshots -> {
+            productList.clear();
+            for (DocumentSnapshot doc : queryDocumentSnapshots) {
 
-            Product p = list.get(position);
+                // Safely fetch String fields
+                String pName = doc.getString("name") != null ? doc.getString("name") : "Untitled";
+                String pDesc = doc.getString("description") != null ? doc.getString("description") : "";
+                String pImg = doc.getString("imageUrl") != null ? doc.getString("imageUrl") : "";
 
-            holder.name.setText(p.getName());
-            holder.desc.setText(p.getDescription());
-            holder.price.setText(p.getPrice());
-            holder.img.setImageResource(p.getImageResId());
+                // --- NUMERIC PRICE LOGIC ---
+                double pPrice = 0.0;
+                Object priceRaw = doc.get("price");
 
-            // --- BUY ACTION (Firestore) ---
-            holder.btnBuy.setOnClickListener(v -> {
-                SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
-                String userEmail = prefs.getString("email", null);
-
-                if (userEmail == null) {
-                    Toast.makeText(ShopActivity.this, "Please log in again", Toast.LENGTH_SHORT).show();
-                    return;
+                if (priceRaw != null) {
+                    if (priceRaw instanceof Number) {
+                        // Case 1: Already a number in Firestore
+                        pPrice = ((Number) priceRaw).doubleValue();
+                    } else if (priceRaw instanceof String) {
+                        // Case 2: It's a string (e.g. "5000" or "PKR 5000")
+                        try {
+                            // Strip "PKR" and spaces, then parse
+                            String cleanPrice = priceRaw.toString().replaceAll("[^0-9.]", "");
+                            pPrice = Double.parseDouble(cleanPrice);
+                        } catch (Exception e) {
+                            pPrice = 0.0;
+                        }
+                    }
                 }
 
-                Map<String, Object> order = new HashMap<>();
-                order.put("serviceType", "ORDER: " + p.getName());
-                order.put("date", new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault()).format(new Date()));
-                order.put("status", "Pending");
-                order.put("address", "Delivery to Home");
-                order.put("email", userEmail);
-                order.put("notes", "Product Order from Shop");
-
-                FirebaseFirestore.getInstance().collection("service_requests").add(order)
-                        .addOnSuccessListener(ref -> Toast.makeText(ShopActivity.this, "Order Placed Successfully!", Toast.LENGTH_SHORT).show());
-            });
-
-            // --- NAVIGATION ---
-            holder.itemView.setOnClickListener(v -> {
-                Intent intent = new Intent(ShopActivity.this, ProductDetailActivity.class);
-                intent.putExtra("name", p.getName());
-                intent.putExtra("price", p.getPrice());
-                intent.putExtra("desc", p.getDescription());
-                startActivity(intent);
-            });
-        }
-
-        @Override
-        public int getItemCount() { return list.size(); }
-
-        class ProductViewHolder extends RecyclerView.ViewHolder {
-            TextView name, desc, price;
-            ImageView img;
-            Button btnBuy;
-
-            public ProductViewHolder(@NonNull View itemView) {
-                super(itemView);
-                name = itemView.findViewById(R.id.tvProductName);
-                desc = itemView.findViewById(R.id.tvProductDesc);
-                price = itemView.findViewById(R.id.tvProductPrice);
-                img = itemView.findViewById(R.id.imgProduct);
-                btnBuy = itemView.findViewById(R.id.btnBuy);
+                // Create Product object with the numeric price
+                Product p = new Product(pName, pDesc, pPrice, pImg);
+                productList.add(p);
             }
-        }
+
+            // Notify adapter to refresh the list on screen
+            adapter.notifyDataSetChanged();
+
+            if (productList.isEmpty()) {
+                Toast.makeText(this, "No products found in " + category, Toast.LENGTH_SHORT).show();
+            }
+
+        }).addOnFailureListener(e -> {
+            Toast.makeText(this, "Error fetching data: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        });
     }
 }

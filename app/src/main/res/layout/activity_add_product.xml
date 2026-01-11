@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00035B"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Add New Product"
+            android:textSize="28sp"
+            android:textColor="#FFFFFF"
+            android:fontFamily="sans-serif-light"
+            android:layout_marginBottom="32dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Category"
+            android:textColor="#F5A327"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp"/>
+
+        <Spinner
+            android:id="@+id/spinnerCategory"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/input_field_bg"
+            android:padding="12dp"
+            android:layout_marginBottom="16dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Product Image"
+            android:textColor="#F5A327"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Product Image Link"
+            android:textColor="#F5A327"
+            android:textSize="12sp"
+            android:layout_marginBottom="8dp"
+            android:inputType="textUri|textMultiLine"/>
+
+        <EditText
+            android:id="@+id/etProductImageUrl"
+            style="@style/RegInput"
+            android:hint="Paste Image URL"
+            android:inputType="textUri"/>
+
+        <EditText
+            android:id="@+id/etProductName"
+            style="@style/RegInput"
+            android:hint="Product Name (e.g. Longi 550W)"/>
+
+        <EditText
+            android:id="@+id/etProductPrice"
+            style="@style/RegInput"
+            android:hint="Price (PKR)"
+            android:inputType="number"/>
+
+        <EditText
+            android:id="@+id/etProductDesc"
+            style="@style/RegInput"
+            android:layout_height="120dp"
+            android:gravity="top"
+            android:paddingTop="12dp"
+            android:hint="Detailed Description"/>
+
+        <EditText
+            android:id="@+id/etSpecs"
+            style="@style/RegInput"
+            android:hint="Technical Specs (Comma separated)"/>
+
+        <LinearLayout
+            android:id="@+id/layoutPanelSpecs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etWattage"
+                style="@style/RegInput"
+                android:hint="Wattage (e.g. 550W)"
+                android:inputType="number"/>
+
+            <EditText
+                android:id="@+id/etEfficiency"
+                style="@style/RegInput"
+                android:hint="Efficiency (e.g. 21%)"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutBatterySpecs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <EditText
+                android:id="@+id/etCapacity"
+                style="@style/RegInput"
+                android:hint="Capacity (e.g. 200Ah)"
+                android:inputType="number"/>
+
+            <EditText
+                android:id="@+id/etVoltage"
+                style="@style/RegInput"
+                android:hint="Voltage (e.g. 12V)"
+                android:inputType="number"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnUploadProduct"
+            android:layout_width="match_parent"
+            android:layout_height="60dp"
+            android:text="POST PRODUCT"
+            android:backgroundTint="#F5A327"
+            android:textColor="#00035B"
+            android:textStyle="bold"
+            app:cornerRadius="16dp"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>

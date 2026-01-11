@@ -3,18 +3,18 @@ package com.tr.smartsolar;
 public class Product {
     private String name;
     private String description;
-    private String price;
-    private int imageResId; // Using local drawable for now
+    private double price; // Changed from String to double
+    private String imageUrl;
 
-    public Product(String name, String description, String price, int imageResId) {
+    public Product(String name, String description, double price, String imageUrl) {
         this.name = name;
         this.description = description;
         this.price = price;
-        this.imageResId = imageResId;
+        this.imageUrl = imageUrl;
     }
 
     public String getName() { return name; }
     public String getDescription() { return description; }
-    public String getPrice() { return price; }
-    public int getImageResId() { return imageResId; }
+    public double getPrice() { return price; } // Returns a number for math
+    public String getImageUrl() { return imageUrl; }
 }

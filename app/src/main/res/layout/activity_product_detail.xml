@@ -11,9 +11,13 @@
         android:fillViewport="true">
 
         <LinearLayout
+            android:id="@+id/detailContentContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="28dp"
+            android:layout_marginTop="-40dp"
+            android:background="@drawable/bottom_sheet_bg">
 
             <FrameLayout
                 android:layout_width="match_parent"

@@ -18,8 +18,30 @@
             android:textSize="32sp"
             android:textColor="#FFFFFF"
             android:layout_marginTop="40dp"
-            android:layout_marginBottom="24dp"
+            android:layout_marginBottom="16dp"
             android:fontFamily="sans-serif-light" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:layout_marginBottom="16dp">
+
+            <LinearLayout
+                android:id="@+id/categoryContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="4dp">
+
+                <Button style="@style/CategoryChip" android:text="All" android:id="@+id/catAll"/>
+                <Button style="@style/CategoryChip" android:text="Panels" android:id="@+id/catPanels"/>
+                <Button style="@style/CategoryChip" android:text="Inverters" android:id="@+id/catInverters"/>
+                <Button style="@style/CategoryChip" android:text="Batteries" android:id="@+id/catBatteries"/>
+                <Button style="@style/CategoryChip" android:text="Accessories" android:id="@+id/catAcc"/>
+
+            </LinearLayout>
+        </HorizontalScrollView>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView"
