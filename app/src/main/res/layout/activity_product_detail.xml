@@ -11,25 +11,18 @@
         android:fillViewport="true">
 
         <LinearLayout
-            android:id="@+id/detailContentContainer"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="28dp"
-            android:layout_marginTop="-40dp"
-            android:background="@drawable/bottom_sheet_bg">
+            android:orientation="vertical">
 
             <FrameLayout
                 android:layout_width="match_parent"
                 android:layout_height="350dp">
-
                 <ImageView
                     android:id="@+id/imgDetail"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:scaleType="centerCrop"
-                    android:src="@android:drawable/ic_menu_gallery" />
-
+                    android:scaleType="centerCrop" />
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
@@ -37,82 +30,134 @@
             </FrameLayout>
 
             <LinearLayout
+                android:id="@+id/detailContentContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
                 android:padding="28dp"
                 android:layout_marginTop="-40dp"
                 android:background="@drawable/bottom_sheet_bg">
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:layout_marginTop="8dp">
+
+                    <RatingBar
+                        android:id="@+id/tvProductRatingStars"
+                        style="?android:attr/ratingBarStyleSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:numStars="5"
+                        android:stepSize="0.1"
+                        android:isIndicator="true"
+                        android:progressTint="#F5A327"
+                        android:secondaryProgressTint="#F5A327" />
+                    <TextView
+                        android:id="@+id/tvProductRating"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="No ratings yet"
+                        android:textColor="#F5A327"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                    <TextView
+                        android:id="@+id/tvProductRatingText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="0.0 (0 Reviews)"
+                        android:textColor="#80FFFFFF"
+                        android:textSize="14sp" />
+                </LinearLayout>
+                <TextView
+                    android:id="@+id/tvDetailBrand"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="#F5A327"
+                    android:textStyle="bold"
+                    android:textSize="12sp"
+                    android:letterSpacing="0.2"
+                    android:text="BRAND NAME" />
 
                 <TextView
                     android:id="@+id/tvDetailName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Solar Panel 550W"
-                    android:textSize="32sp"
-                    android:fontFamily="sans-serif-light"
+                    android:textSize="28sp"
                     android:textColor="#FFFFFF" />
 
                 <TextView
                     android:id="@+id/tvDetailPrice"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="PKR 45,000"
+                    android:textColor="#F5A327"
                     android:textSize="24sp"
                     android:textStyle="bold"
-                    android:textColor="#F5A327"
                     android:layout_marginTop="8dp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="24dp"
+                    android:weightSum="3">
+                    <Button android:id="@+id/btnTabDesc" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Info" android:backgroundTint="#26FFFFFF" android:textSize="10sp"/>
+                    <Button android:id="@+id/btnTabSpecs" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Specs" android:backgroundTint="#26FFFFFF" android:textSize="10sp" android:layout_marginHorizontal="4dp"/>
+                    <Button android:id="@+id/btnTabInstall" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Guide" android:backgroundTint="#26FFFFFF" android:textSize="10sp"/>
+                </LinearLayout>
 
                 <androidx.cardview.widget.CardView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
+                    android:layout_marginTop="16dp"
                     app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp"
                     app:cardBackgroundColor="#1AFFFFFF">
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="20dp">
+                        android:padding="20dp"
+                        android:orientation="vertical">
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="SPECIFICATIONS"
-                            android:textSize="12sp"
-                            android:letterSpacing="0.2"
-                            android:textColor="#F5A327"
-                            android:textStyle="bold" />
+                        <TextView android:id="@+id/tvTabTitle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="DESCRIPTION" android:textColor="#F5A327" android:textSize="12sp" android:textStyle="bold" android:letterSpacing="0.1"/>
 
-                        <TextView
-                            android:id="@+id/tvDetailDesc"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="Mono-crystalline PERC technology with high efficiency. Weatherproof and durable for 25+ years."
-                            android:textSize="15sp"
-                            android:textColor="#FFFFFF"
-                            android:alpha="0.8"
-                            android:layout_marginTop="12dp"
-                            android:lineSpacingExtra="6dp" />
+                        <TextView android:id="@+id/tvDynamicContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:layout_marginTop="12dp" android:lineSpacingExtra="4dp"/>
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <Button
-                    android:id="@+id/btnDetailBuy"
+                <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="64dp"
-                    android:text="ADD TO CART"
-                    android:backgroundTint="#F5A327"
-                    android:textColor="#00035B"
-                    android:textStyle="bold"
-                    app:cornerRadius="20dp"
-                    android:layout_marginTop="32dp"
-                    android:elevation="8dp" />
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnDetailCompare"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1"
+                        android:text="COMPARE"
+                        android:backgroundTint="#1AFFFFFF"
+                        android:textColor="#FFFFFF"
+                        android:layout_marginEnd="8dp"
+                        app:cornerRadius="20dp"/>
+
+                    <Button
+                        android:id="@+id/btnDetailBuy"
+                        android:layout_width="0dp"
+                        android:layout_height="64dp"
+                        android:layout_weight="1.5"
+                        android:text="BUY NOW"
+                        android:backgroundTint="#F5A327"
+                        android:textColor="#00035B"
+                        android:textStyle="bold"
+                        app:cornerRadius="20dp"/>
+                </LinearLayout>
 
                 <Space android:layout_width="match_parent" android:layout_height="40dp" />
-
             </LinearLayout>
         </LinearLayout>
     </ScrollView>

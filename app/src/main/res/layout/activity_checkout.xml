@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00035B">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+        <TextView
+            android:id="@+id/tvCheckoutTotal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Amount to Pay: PKR 0"
+            android:textColor="#F5A327"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center"
+            android:layout_marginBottom="24dp" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="CHECKOUT"
+            android:textColor="#F5A327"
+            android:textStyle="bold"/>
+
+        <EditText
+            android:id="@+id/etShippingAddress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Complete Shipping Address"
+            android:textColorHint="#80FFFFFF"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"
+            android:padding="16dp"
+            android:background="#1AFFFFFF"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Select Payment Method"
+            android:textColor="#FFFFFF"
+            android:layout_marginTop="24dp"/>
+
+        <RadioGroup
+            android:id="@+id/rgPayment"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp">
+            <RadioButton android:id="@+id/rbCOD" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cash on Delivery" android:textColor="#FFFFFF" android:buttonTint="#F5A327"/>
+            <RadioButton android:id="@+id/rbBank" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bank Transfer" android:textColor="#FFFFFF" android:buttonTint="#F5A327"/>
+        </RadioGroup>
+
+        <LinearLayout
+            android:id="@+id/layoutBankDetails"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            android:padding="16dp"
+            android:layout_marginTop="16dp"
+            android:background="#1AFFFFFF">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Bank: HBL Pakistan\nIBAN: PK70HABA0000123456\nNote: Please upload receipt in next step." android:textColor="#F5A327"/>
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnPlaceOrder"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="PLACE ORDER"
+            android:backgroundTint="#F5A327"
+            android:textColor="#00035B"
+            android:layout_marginTop="32dp"
+            android:textStyle="bold"/>
+
+    </LinearLayout>
+</ScrollView>

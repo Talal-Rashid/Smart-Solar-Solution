@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#00035B"
-    tools:context=".AdminActivity">
+    tools:context=".UserApprovalActivity">
 
     <View
         android:layout_width="200dp"
@@ -37,43 +37,16 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Admin Panel"
+            android:text="User Approvals"
             android:textSize="32sp"
             android:fontFamily="sans-serif-light"
             android:textColor="#FFFFFF"
             android:layout_marginBottom="32dp"/>
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            app:cardCornerRadius="24dp"
-            app:cardElevation="0dp"
-            app:cardBackgroundColor="#1AFFFFFF"
-            android:layout_marginBottom="32dp">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <Button
-                    android:id="@+id/btnViewOrders"
-                    android:layout_width="match_parent"
-                    android:layout_height="60dp"
-                    android:text="MANAGE ORDERS &amp; REQUESTS"
-                    android:backgroundTint="#F5A327"
-                    android:textColor="#00035B"
-                    android:textStyle="bold"
-                    app:cornerRadius="16dp"
-                    android:elevation="4dp"/>
-            </LinearLayout>
-        </androidx.cardview.widget.CardView>
-
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="PENDING APPROVALS"
+            android:text="PENDING REQUESTS"
             android:textColor="#FFFFFF"
             android:alpha="0.6"
             android:textSize="14sp"

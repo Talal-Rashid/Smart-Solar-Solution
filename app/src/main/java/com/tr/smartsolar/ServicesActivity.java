@@ -2,115 +2,92 @@ package com.tr.smartsolar;
 
 import android.app.DatePickerDialog;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.*;
-import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
+import com.google.firebase.firestore.FirebaseFirestore;
 
-public class ServicesActivity extends AppCompatActivity {
+public class ServicesActivity extends BaseActivity {
 
-    private Spinner spinnerServiceType;
-    private EditText etDate, etAddress, etNotes;
-    private Button btnSubmit;
+    private Spinner spinnerServiceType, spinnerLocation;
+    private EditText etDate, etAddress, etSystemSize;
+    private TextView tvPriceDisplay, tvTierDisplay;
+    private Button btnAddToCart;
     private FirebaseFirestore db;
+    private double calculatedPrice = 0;
+    private String currentTier = "Unknown";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Force Light Mode for consistent Glassmorphism look
-        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
         setContentView(R.layout.activity_services);
 
         db = FirebaseFirestore.getInstance();
+        initViews();
 
-        // Bind Views
+        etSystemSize.addTextChangedListener(new TextWatcher() {
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { calculatePrice(); }
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void afterTextChanged(Editable s) {}
+        });
+
+        btnAddToCart.setOnClickListener(v -> validateAndAdd());
+    }
+
+    private void calculatePrice() {
+        String input = etSystemSize.getText().toString();
+        if (input.isEmpty()) return;
+
+        double kw = Double.parseDouble(input);
+        if (kw <= 10) { currentTier = "Small Residential"; calculatedPrice = 2500; }
+        else if (kw <= 50) { currentTier = "Commercial"; calculatedPrice = 12000; }
+        else { currentTier = "Industrial"; calculatedPrice = 35000; }
+
+        tvPriceDisplay.setText("Price: PKR " + calculatedPrice);
+        tvTierDisplay.setText("Tier: " + currentTier);
+    }
+
+    private void validateAndAdd() {
+        String date = etDate.getText().toString();
+        if (date.isEmpty() || calculatedPrice == 0) {
+            Toast.makeText(this, "Fill all details", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        addServiceToCart(spinnerServiceType.getSelectedItem().toString(), calculatedPrice);
+    }
+
+    private void addServiceToCart(String type, double price) {
+        showLoading();
+        String email = getSharedPreferences("UserSession", MODE_PRIVATE).getString("email", "");
+
+        Map<String, Object> serviceItem = new HashMap<>();
+        serviceItem.put("userEmail", email);
+        serviceItem.put("productName", type + " (" + currentTier + ")");
+        serviceItem.put("price", price);
+        serviceItem.put("category", "Service");
+        serviceItem.put("date", etDate.getText().toString());
+        serviceItem.put("timestamp", System.currentTimeMillis());
+
+        db.collection("cart").add(serviceItem).addOnSuccessListener(ref -> {
+            hideLoading();
+            Toast.makeText(this, "Service added to Cart!", Toast.LENGTH_SHORT).show();
+            finish();
+        });
+    }
+
+    private void initViews() {
         spinnerServiceType = findViewById(R.id.spinnerServiceType);
+        etSystemSize = findViewById(R.id.etSystemSize);
         etDate = findViewById(R.id.etDate);
-        etAddress = findViewById(R.id.etAddress);
-        etNotes = findViewById(R.id.etNotes);
-        btnSubmit = findViewById(R.id.btnSubmitRequest);
-        View serviceCard = findViewById(R.id.serviceCard);
+        tvPriceDisplay = findViewById(R.id.tvPriceDisplay);
+        tvTierDisplay = findViewById(R.id.tvTierDisplay);
+        btnAddToCart = findViewById(R.id.btnSubmitRequest);
 
-        // --- HEART ANIMATION ---
-        // Staggered entrance for the main form
-        playEntranceAnimation(serviceCard, 100);
-
-        // --- 1. SETUP SPINNER ---
-        String[] services = {"New Solar Installation", "Inverter Repair", "Panel Cleaning", "Battery Replacement", "Site Survey"};
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, services);
-        spinnerServiceType.setAdapter(adapter);
-
-        // --- 2. SETUP CALENDAR POPUP ---
-        etDate.setFocusable(false);
-        etDate.setClickable(true);
-        etDate.setOnClickListener(v -> showDatePicker());
-
-        // --- 3. SUBMIT BUTTON ---
-        btnSubmit.setOnClickListener(v -> submitRequest());
-    }
-
-    private void playEntranceAnimation(View view, int delay) {
-        view.setAlpha(0f);
-        view.setTranslationY(100f);
-        view.animate()
-                .alpha(1f)
-                .translationY(0f)
-                .setDuration(700)
-                .setStartDelay(delay)
-                .setInterpolator(new DecelerateInterpolator())
-                .start();
-    }
-
-    private void showDatePicker() {
-        final Calendar c = Calendar.getInstance();
-        int year = c.get(Calendar.YEAR);
-        int month = c.get(Calendar.MONTH);
-        int day = c.get(Calendar.DAY_OF_MONTH);
-
-        DatePickerDialog datePickerDialog = new DatePickerDialog(
-                this,
-                (view, year1, monthOfYear, dayOfMonth) -> {
-                    String selectedDate = dayOfMonth + "/" + (monthOfYear + 1) + "/" + year1;
-                    etDate.setText(selectedDate);
-                },
-                year, month, day
-        );
-        datePickerDialog.show();
-    }
-
-    private void submitRequest() {
-        String serviceType = spinnerServiceType.getSelectedItem().toString();
-        String date = etDate.getText().toString().trim();
-        String address = etAddress.getText().toString().trim();
-        String notes = etNotes.getText().toString().trim();
-
-        if (date.isEmpty() || address.isEmpty()) {
-            Toast.makeText(this, "Please fill date and address", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        android.content.SharedPreferences prefs = getSharedPreferences("UserSession", MODE_PRIVATE);
-        String userEmail = prefs.getString("email", null);
-
-        if (userEmail == null) {
-            Toast.makeText(this, "Error: User session not found. Please log in again.", Toast.LENGTH_LONG).show();
-            return;
-        }
-
-        // --- DATA BINDING ---
-        // Ensure your ServiceRequest class constructor is: (Type, Date, Status, Address, Email, Notes)
-        ServiceRequest request = new ServiceRequest(serviceType, date, "Pending", address, userEmail, notes);
-
-        db.collection("service_requests")
-                .add(request)
-                .addOnSuccessListener(documentReference -> {
-                    Toast.makeText(this, "Service Requested Successfully!", Toast.LENGTH_SHORT).show();
-                    finish();
-                })
-                .addOnFailureListener(e -> {
-                    Toast.makeText(this, "Failed: " + e.getMessage(), Toast.LENGTH_SHORT).show();
-                });
+        String[] services = {"Inverter Repair", "Panel Cleaning", "Site Survey"};
+        spinnerServiceType.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, services));
     }
 }

@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="16dp"
+    android:layout_marginHorizontal="4dp"
     app:cardCornerRadius="20dp"
     app:cardElevation="0dp"
     app:cardBackgroundColor="#1AFFFFFF">
@@ -28,44 +29,70 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="4dp">
-
                 <TextView
-                    android:id="@+id/tvServiceType"
+                    android:id="@+id/tvEmail"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Solar Installation"
+                    android:text="customer@email.com"
                     android:textColor="#F5A327"
                     android:textStyle="bold"
-                    android:textSize="18sp" />
-
+                    android:textSize="16sp" />
                 <TextView
                     android:id="@+id/tvOrderDate"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:text="Jan 06"
+                    android:text="Just Now"
                     android:textColor="#80FFFFFF"
                     android:textSize="12sp" />
             </RelativeLayout>
 
             <TextView
-                android:id="@+id/tvEmail"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="customer@email.com"
-                android:textColor="#FFFFFF"
-                android:alpha="0.7"
-                android:textSize="13sp"
-                android:layout_marginBottom="8dp"/>
-
-            <TextView
                 android:id="@+id/tvDetails"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Address Details Go Here"
+                android:text="Payment Method | PKR 0.00"
                 android:textColor="#FFFFFF"
-                android:textSize="13sp"
-                android:layout_marginBottom="12dp"/>
+                android:textSize="14sp"
+                android:layout_marginBottom="8dp"/>
+
+            <LinearLayout
+                android:id="@+id/layoutAssignTech"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                android:layout_marginBottom="12dp"
+                android:padding="8dp"
+                android:background="#0DFFFFFF">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ASSIGN TECHNICIAN"
+                    android:textColor="#F5A327"
+                    android:textSize="10sp"
+                    android:letterSpacing="0.2"
+                    android:textStyle="bold"
+                    android:layout_marginBottom="4dp"/>
+
+                <Spinner
+                    android:id="@+id/spinnerTechSelection"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:backgroundTint="#FFFFFF" />
+
+                <Button
+                    android:id="@+id/btnAssignTech"
+                    style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="CONFIRM ASSIGNMENT"
+                    android:textSize="11sp"
+                    android:layout_marginTop="4dp"
+                    android:backgroundTint="#F5A327"
+                    android:textColor="#00035B"/>
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
@@ -78,27 +105,34 @@
                 android:layout_height="wrap_content"
                 android:orientation="horizontal"
                 android:gravity="center_vertical">
-
                 <TextView
                     android:id="@+id/tvStatus"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Status: Processing"
+                    android:text="Status: Pending"
                     android:textColor="#FFFFFF"
                     android:textStyle="bold"
                     android:textSize="13sp" />
-
+                <Button
+                    android:id="@+id/btnVerify"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="RECEIPT"
+                    android:textColor="#00E676"
+                    android:textSize="12sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"/>
                 <Button
                     android:id="@+id/btnMarkComplete"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="MARK DONE"
+                    android:text="UPDATE"
                     android:textColor="#F5A327"
                     android:textSize="12sp"
-                    android:textStyle="bold"
-                    android:padding="0dp"/>
+                    android:textStyle="bold"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

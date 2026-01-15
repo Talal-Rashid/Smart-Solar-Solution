@@ -1,26 +1,32 @@
 package com.tr.smartsolar;
 
-import android.graphics.Color;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.*;
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.google.firebase.firestore.DocumentReference;
 import com.google.firebase.firestore.DocumentSnapshot;
+import com.google.firebase.firestore.FieldValue;
 import com.google.firebase.firestore.FirebaseFirestore;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-public class AdminOrderActivity extends AppCompatActivity {
+public class AdminOrderActivity extends BaseActivity {
 
     private RecyclerView recyclerView;
-    private AdminOrderAdapter adapter;
-    private List<ServiceRequestModel> orderList;
+    private OrderAdapter adapter;
+    private List<OrderModel> orderList = new ArrayList<>();
+    private List<String> techNames = new ArrayList<>();
+    private List<String> techEmails = new ArrayList<>();
     private FirebaseFirestore db;
+    private String carryTechEmail, carryTechName;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,97 +34,184 @@ public class AdminOrderActivity extends AppCompatActivity {
         setContentView(R.layout.activity_admin_orders);
 
         db = FirebaseFirestore.getInstance();
+
+        // 1. Retrieve carry-over data from Technician Management
+        carryTechEmail = getIntent().getStringExtra("assignToTechEmail");
+        carryTechName = getIntent().getStringExtra("assignToTechName");
+
+        if (carryTechEmail != null) {
+            Toast.makeText(this, "Assigning to: " + carryTechName, Toast.LENGTH_LONG).show();
+        }
+
+        // 2. Setup UI
         recyclerView = findViewById(R.id.recyclerAdminOrders);
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+        if (recyclerView != null) {
+            recyclerView.setLayoutManager(new LinearLayoutManager(this));
+            adapter = new OrderAdapter(orderList);
+            recyclerView.setAdapter(adapter);
+        }
 
-        orderList = new ArrayList<>();
-        adapter = new AdminOrderAdapter(orderList);
-        recyclerView.setAdapter(adapter);
-
-        fetchAllRequests();
+        fetchTechnicians();
+        fetchOrders();
     }
 
-    private void fetchAllRequests() {
-        // Fetch EVERYTHING (Pending and Completed)
-        db.collection("service_requests")
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    orderList.clear();
-                    for (DocumentSnapshot doc : queryDocumentSnapshots) {
-                        // We manually map it to keep the ID for updates
-                        ServiceRequestModel model = doc.toObject(ServiceRequestModel.class);
-                        model.docId = doc.getId(); // Save the ID so we can update it later
-                        orderList.add(model);
+    private void fetchTechnicians() {
+        db.collection("pending_users")
+                .whereEqualTo("type", "Technician")
+                .whereEqualTo("status", "approved").get()
+                .addOnSuccessListener(snap -> {
+                    techNames.clear(); techEmails.clear();
+                    techNames.add("Select Technician"); techEmails.add("");
+                    for (DocumentSnapshot doc : snap) {
+                        techNames.add(doc.getString("firstName") + " " + (doc.getString("lastName") != null ? doc.getString("lastName") : ""));
+                        techEmails.add(doc.getString("email"));
                     }
-                    adapter.notifyDataSetChanged();
-                })
-                .addOnFailureListener(e -> Toast.makeText(this, "Error fetching orders", Toast.LENGTH_SHORT).show());
+                });
     }
 
-    // --- INNER CLASS: MODEL (Extends your existing ServiceRequest to add ID) ---
-    // Make sure your ServiceRequest class has getters/setters/empty constructor!
-    public static class ServiceRequestModel extends ServiceRequest {
-        String docId; // We need this to update the specific document
-        public ServiceRequestModel() {} // Required for Firestore
+    private void fetchOrders() {
+        showLoading();
+        String filter = getIntent().getStringExtra("filter");
+        com.google.firebase.firestore.Query query = db.collection("orders")
+                .orderBy("timestamp", com.google.firebase.firestore.Query.Direction.DESCENDING);
+
+        if ("warehouse".equals(filter)) {
+            query = db.collection("orders")
+                    .whereEqualTo("status", "Arrived at Warehouse")
+                    .whereEqualTo("isCustomSystem", true);
+        }
+
+        query.get().addOnSuccessListener(queryDocumentSnapshots -> {
+            orderList.clear();
+            for (DocumentSnapshot doc : queryDocumentSnapshots) {
+                OrderModel model = doc.toObject(OrderModel.class);
+                if (model != null) {
+                    model.id = doc.getId();
+                    orderList.add(model);
+                }
+            }
+            if (adapter != null) adapter.notifyDataSetChanged();
+            hideLoading();
+        }).addOnFailureListener(e -> hideLoading());
     }
 
-    // --- INNER CLASS: ADAPTER ---
-    class AdminOrderAdapter extends RecyclerView.Adapter<AdminOrderAdapter.OrderViewHolder> {
-        private List<ServiceRequestModel> list;
-        public AdminOrderAdapter(List<ServiceRequestModel> list) { this.list = list; }
+    private void updateOrderStatus(OrderModel order, String nextStatus, String trackingMsg) {
+        showLoading();
+        Map<String, Object> update = new HashMap<>();
+        update.put("status", nextStatus);
+        update.put("trackingStatus", trackingMsg);
+
+        db.collection("orders").document(order.id)
+                .update(update)
+                .addOnSuccessListener(aVoid -> {
+                    if (nextStatus.equalsIgnoreCase("Confirmed") || nextStatus.equalsIgnoreCase("Arrived at Warehouse")) {
+                        subtractInventory(order);
+                    }
+                    fetchOrders();
+                }).addOnFailureListener(e -> hideLoading());
+    }
+
+    private void subtractInventory(OrderModel order) {
+        List<String> items = order.getItemNames();
+        if (items == null) return;
+        for (String itemName : items) {
+            db.collection("products").whereEqualTo("name", itemName).get()
+                    .addOnSuccessListener(snap -> {
+                        for (DocumentSnapshot doc : snap) {
+                            doc.getReference().update("stockCount", FieldValue.increment(-1));
+                        }
+                    });
+        }
+    }
+
+    private void assignTechnicianToOrder(String orderId, String techEmail, String techName) {
+        showLoading();
+        Map<String, Object> update = new HashMap<>();
+        update.put("assignedTechEmail", techEmail);
+        update.put("assignedTechName", techName);
+        update.put("status", "Technician Assigned");
+        update.put("trackingStatus", "Technician " + techName + " is preparing installation");
+
+        db.collection("orders").document(orderId)
+                .update(update)
+                .addOnSuccessListener(aVoid -> {
+                    Toast.makeText(this, "Technician assigned", Toast.LENGTH_SHORT).show();
+                    fetchOrders();
+                }).addOnFailureListener(e -> hideLoading());
+    }
+
+    class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.ViewHolder> {
+        private List<OrderModel> list;
+        public OrderAdapter(List<OrderModel> list) { this.list = list; }
 
         @NonNull
         @Override
-        public OrderViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_admin_order, parent, false);
-            return new OrderViewHolder(v);
+            return new ViewHolder(v);
         }
 
         @Override
-        public void onBindViewHolder(@NonNull OrderViewHolder holder, int position) {
-            ServiceRequestModel req = list.get(position);
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            OrderModel order = list.get(position);
+            holder.email.setText(order.getUserEmail());
+            holder.status.setText("Status: " + order.getStatus());
 
-            holder.type.setText(req.getServiceType());
-            holder.email.setText(req.getEmail() != null ? req.getEmail() : "Unknown User"); // Add getEmail() to ServiceRequest if missing
-            holder.details.setText("Date: " + req.getDate() + " | " + req.getAddress());
-            holder.status.setText(req.getStatus());
+            boolean isCustom = order.isCustomSystem();
 
-            // Handle Completed State
-            if ("Completed".equalsIgnoreCase(req.getStatus())) {
-                holder.status.setTextColor(Color.parseColor("#2E7D32")); // Green
-                holder.btnComplete.setVisibility(View.GONE); // Hide button if already done
+            // Logic for Technician Assignment
+            if (order.getStatus().equals("Arrived at Warehouse")) {
+                holder.layoutAssign.setVisibility(View.VISIBLE);
+
+                // If a tech was "carried over" from the previous screen
+                if (carryTechEmail != null) {
+                    holder.btnAssign.setText("Assign to " + carryTechName);
+                    holder.btnAssign.setOnClickListener(v -> {
+                        assignTechnicianToOrder(order.id, carryTechEmail, carryTechName);
+                        carryTechEmail = null; // Clear after use
+                        carryTechName = null;
+                    });
+                } else {
+                    holder.btnAssign.setText("Assign Tech");
+                    holder.spinnerTech.setAdapter(new ArrayAdapter<>(AdminOrderActivity.this, android.R.layout.simple_spinner_item, techNames));
+                    holder.btnAssign.setOnClickListener(v -> {
+                        int idx = holder.spinnerTech.getSelectedItemPosition();
+                        if (idx > 0) assignTechnicianToOrder(order.id, techEmails.get(idx), techNames.get(idx));
+                    });
+                }
             } else {
-                holder.status.setTextColor(Color.parseColor("#F57C00")); // Orange
-                holder.btnComplete.setVisibility(View.VISIBLE);
+                holder.layoutAssign.setVisibility(View.GONE);
             }
 
-            // BUTTON ACTION
-            holder.btnComplete.setOnClickListener(v -> {
-                db.collection("service_requests").document(req.docId)
-                        .update("status", "Completed")
-                        .addOnSuccessListener(aVoid -> {
-                            Toast.makeText(AdminOrderActivity.this, "Order Completed!", Toast.LENGTH_SHORT).show();
-                            req.setStatus("Completed"); // This uses the public setter method// Update local list instantly
-                            notifyItemChanged(position);
-
-                            // OPTIONAL: Send Email here (copy GMailSender code from AdminActivity if you want)
-                        });
+            // Status Update Logic
+            holder.btnMarkComplete.setOnClickListener(v -> {
+                String current = order.getStatus();
+                if (current.equalsIgnoreCase("Pending")) {
+                    updateOrderStatus(order, "Confirmed", "Order verified by admin");
+                } else if (current.equalsIgnoreCase("Confirmed") && isCustom) {
+                    updateOrderStatus(order, "Arrived at Warehouse", "Consolidated at Hub");
+                } else {
+                    updateOrderStatus(order, "Delivered", "Installation Complete");
+                }
             });
         }
 
-        @Override
-        public int getItemCount() { return list.size(); }
+        @Override public int getItemCount() { return list.size(); }
 
-        class OrderViewHolder extends RecyclerView.ViewHolder {
-            TextView type, email, details, status;
-            Button btnComplete;
-            public OrderViewHolder(@NonNull View itemView) {
+        class ViewHolder extends RecyclerView.ViewHolder {
+            TextView email, status;
+            Button btnMarkComplete, btnAssign;
+            Spinner spinnerTech;
+            LinearLayout layoutAssign;
+
+            public ViewHolder(View itemView) {
                 super(itemView);
-                type = itemView.findViewById(R.id.tvServiceType);
                 email = itemView.findViewById(R.id.tvEmail);
-                details = itemView.findViewById(R.id.tvDetails);
                 status = itemView.findViewById(R.id.tvStatus);
-                btnComplete = itemView.findViewById(R.id.btnMarkComplete);
+                btnMarkComplete = itemView.findViewById(R.id.btnMarkComplete);
+                btnAssign = itemView.findViewById(R.id.btnAssignTech);
+                spinnerTech = itemView.findViewById(R.id.spinnerTechSelection);
+                layoutAssign = itemView.findViewById(R.id.layoutAssignTech);
             }
         }
     }

@@ -1,142 +1,75 @@
 package com.tr.smartsolar;
 
-import android.os.Bundle;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.*;
-
-import androidx.appcompat.app.AppCompatActivity;
-import com.google.firebase.firestore.*;
-import java.util.ArrayList;
 import android.content.Intent;
+import android.os.Bundle;
+import android.view.View;
+import android.widget.EditText;
+import android.widget.Toast;
+import androidx.appcompat.app.AlertDialog;
+import com.google.firebase.firestore.FirebaseFirestore;
+import java.util.HashMap;
+import java.util.Map;
 
-public class AdminActivity extends AppCompatActivity {
-
-    private ListView userListView;
-    private FirebaseFirestore db;
-    private ArrayList<User> pendingUserList;
-    private UserAdapter adapter;
+public class AdminActivity extends BaseActivity { // Changed to BaseActivity
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // Force Light Mode for consistent Glassmorphism look
-        androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO);
-        setContentView(R.layout.activity_admin);
+        setContentView(R.layout.activity_admin_dashboard);
 
-        db = FirebaseFirestore.getInstance();
-        pendingUserList = new ArrayList<>();
-        userListView = findViewById(R.id.userListView);
+        // 1. Existing Features
+        findViewById(R.id.cardApproveUsers).setOnClickListener(v ->
+                startActivity(new Intent(this, UserApprovalActivity.class)));
 
-        // 1. Manage Orders Button - Glassmorphism Style
-        Button btnOrders = findViewById(R.id.btnViewOrders);
-        btnOrders.setOnClickListener(v -> {
-            startActivity(new Intent(AdminActivity.this, AdminOrderActivity.class));
+        findViewById(R.id.cardAdminOrders).setOnClickListener(v ->
+                startActivity(new Intent(this, AdminOrderActivity.class)));
+
+        findViewById(R.id.cardWarehouseHub).setOnClickListener(v -> {
+            Intent intent = new Intent(this, AdminOrderActivity.class);
+            intent.putExtra("filter", "warehouse");
+            startActivity(intent);
         });
 
-        // Initialize Custom Adapter
-        adapter = new UserAdapter();
-        userListView.setAdapter(adapter);
+        findViewById(R.id.cardManageTechnicians).setOnClickListener(v ->
+                startActivity(new Intent(this, TechnicianManagementActivity.class)));
 
-        fetchUnapprovedUsers();
+        // 2. NEW: Knowledge Base Management
+        findViewById(R.id.cardManageKnowledge).setOnClickListener(v -> {
+            // Admin can view/add articles here
+            startActivity(new Intent(this, KnowledgeBaseActivity.class));
+        });
+
+        // 3. NEW: Broadcast Notification (Promotions/Updates)
+        findViewById(R.id.cardBroadcast).setOnClickListener(v -> showBroadcastDialog());
     }
 
-    private void fetchUnapprovedUsers() {
-        db.collection("pending_users")
-                .whereNotEqualTo("status", "approved")
-                .get()
-                .addOnSuccessListener(queryDocumentSnapshots -> {
-                    pendingUserList.clear();
-                    for (DocumentSnapshot doc : queryDocumentSnapshots) {
-                        String id = doc.getId();
-                        String email = doc.getString("email");
-                        String name = doc.getString("firstName") + " " + doc.getString("lastName");
-                        pendingUserList.add(new User(id, name, email));
-                    }
-                    adapter.notifyDataSetChanged();
+    private void showBroadcastDialog() {
+        View view = getLayoutInflater().inflate(R.layout.dialog_broadcast, null);
+        EditText etTitle = view.findViewById(R.id.etBroadcastTitle);
+        EditText etMsg = view.findViewById(R.id.etBroadcastMsg);
+
+        new AlertDialog.Builder(this)
+                .setTitle("Global Broadcast")
+                .setView(view)
+                .setPositiveButton("Send", (d, w) -> {
+                    String title = etTitle.getText().toString();
+                    String msg = etMsg.getText().toString();
+                    if (!title.isEmpty() && !msg.isEmpty()) sendGlobalNotification(title, msg);
                 })
-                .addOnFailureListener(e -> Toast.makeText(this, "Error syncing data", Toast.LENGTH_SHORT).show());
+                .setNegativeButton("Cancel", null).show();
     }
 
-    class UserAdapter extends BaseAdapter {
-        @Override
-        public int getCount() { return pendingUserList.size(); }
-        @Override
-        public Object getItem(int position) { return pendingUserList.get(position); }
-        @Override
-        public long getItemId(int position) { return position; }
+    private void sendGlobalNotification(String title, String msg) {
+        showLoading();
+        Map<String, Object> note = new HashMap<>();
+        note.put("title", title);
+        note.put("message", msg);
+        note.put("timestamp", System.currentTimeMillis());
 
-        @Override
-        public View getView(int position, View convertView, ViewGroup parent) {
-            if (convertView == null) {
-                // Inflate the modernized glass-item layout
-                convertView = LayoutInflater.from(AdminActivity.this).inflate(R.layout.item_user_approval, parent, false);
-            }
-
-            User currentUser = pendingUserList.get(position);
-
-            TextView tvName = convertView.findViewById(R.id.tvName);
-            TextView tvEmail = convertView.findViewById(R.id.tvEmail);
-            // Note: Changed to ImageButton to match the modernized UI layout
-            ImageButton btnApprove = convertView.findViewById(R.id.btnApprove);
-            ImageButton btnReject = convertView.findViewById(R.id.btnReject);
-
-            tvName.setText(currentUser.name);
-            tvEmail.setText(currentUser.email);
-
-            // --- HEART ANIMATION: Staggered Fly-in ---
-            animateItem(convertView, position);
-
-            // APPROVE
-            btnApprove.setOnClickListener(v -> {
-                db.collection("pending_users").document(currentUser.id)
-                        .update("status", "approved")
-                        .addOnSuccessListener(aVoid -> {
-                            pendingUserList.remove(position);
-                            notifyDataSetChanged();
-
-                            GMailSender mailer = new GMailSender();
-                            String subject = "Solar Account Approved!";
-                            String body = "Hello " + currentUser.name + ",\n\nWelcome to Smart Solar! Your account is active.";
-                            mailer.sendEmail(AdminActivity.this, currentUser.email, subject, body);
-                        });
-            });
-
-            // REJECT
-            btnReject.setOnClickListener(v -> {
-                db.collection("pending_users").document(currentUser.id)
-                        .delete()
-                        .addOnSuccessListener(aVoid -> {
-                            pendingUserList.remove(position);
-                            notifyDataSetChanged();
-                            Toast.makeText(AdminActivity.this, "Access Denied", Toast.LENGTH_SHORT).show();
-                        });
-            });
-
-            return convertView;
-        }
-
-        private void animateItem(View view, int position) {
-            view.setTranslationX(100f);
-            view.setAlpha(0f);
-            view.animate()
-                    .translationX(0f)
-                    .alpha(1f)
-                    .setDuration(500)
-                    .setStartDelay(position * 100L) // Each item follows the previous one
-                    .setInterpolator(new DecelerateInterpolator())
-                    .start();
-        }
-    }
-
-    class User {
-        String id, name, email;
-        public User(String id, String name, String email) {
-            this.id = id;
-            this.name = name;
-            this.email = email;
-        }
+        FirebaseFirestore.getInstance().collection("notifications").add(note)
+                .addOnSuccessListener(ref -> {
+                    hideLoading();
+                    Toast.makeText(this, "Broadcast Sent to all Users!", Toast.LENGTH_SHORT).show();
+                }).addOnFailureListener(e -> hideLoading());
     }
 }

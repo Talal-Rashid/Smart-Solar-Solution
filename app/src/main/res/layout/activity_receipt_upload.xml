@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#00035B"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="UPLOAD BANK RECEIPT"
+        android:textColor="#F5A327"
+        android:textStyle="bold"
+        android:letterSpacing="0.2"/>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Please transfer the total amount to the bank details provided and paste the screenshot/receipt link below."
+        android:textColor="#FFFFFF"
+        android:layout_marginTop="16dp"
+        android:gravity="center"/>
+
+    <EditText
+        android:id="@+id/etReceiptUrl"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Paste Receipt Image URL"
+        android:textColorHint="#80FFFFFF"
+        android:textColor="#FFFFFF"
+        android:background="#1AFFFFFF"
+        android:padding="16dp"
+        android:layout_marginTop="32dp"/>
+
+    <Button
+        android:id="@+id/btnSubmitReceipt"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:text="CONFIRM SUBMISSION"
+        android:backgroundTint="#F5A327"
+        android:textColor="#00035B"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"/>
+</LinearLayout>

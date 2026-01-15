@@ -49,90 +49,78 @@
                     android:orientation="vertical"
                     android:padding="24dp">
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Service Type"
-                        android:textColor="#F5A327"
-                        android:textSize="11sp"
-                        android:letterSpacing="0.1"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Service Type" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <Spinner android:id="@+id/spinnerServiceType" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/input_field_bg" android:layout_marginBottom="20dp" android:paddingStart="12dp" android:theme="@style/ThemeOverlay.AppCompat.Dark"/>
 
-                    <Spinner
-                        android:id="@+id/spinnerServiceType"
-                        android:layout_width="match_parent"
-                        android:layout_height="56dp"
-                        android:background="@drawable/input_field_bg"
-                        android:layout_marginBottom="20dp"
-                        android:paddingStart="12dp"
-                        android:theme="@style/ThemeOverlay.AppCompat.Dark"/>
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Preferred Date"
-                        android:textColor="#F5A327"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
-
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="System Size (kW)" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
                     <EditText
-                        android:id="@+id/etDate"
+                        android:id="@+id/etSystemSize"
                         android:layout_width="match_parent"
                         android:layout_height="56dp"
                         android:background="@drawable/input_field_bg"
                         android:paddingStart="16dp"
                         android:textColor="#FFFFFF"
-                        android:hint="Select date"
+                        android:hint="e.g. 5, 15, 100"
+                        android:inputType="numberDecimal"
                         android:textColorHint="#60FFFFFF"
-                        android:focusable="false"
-                        android:clickable="true"
                         android:layout_marginBottom="20dp"/>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Site Address"
-                        android:textColor="#F5A327"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Service City" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <Spinner android:id="@+id/spinnerLocation" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/input_field_bg" android:layout_marginBottom="20dp" android:paddingStart="12dp" android:theme="@style/ThemeOverlay.AppCompat.Dark"/>
 
-                    <EditText
-                        android:id="@+id/etAddress"
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Preferred Date" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <EditText android:id="@+id/etDate" android:layout_width="match_parent" android:layout_height="56dp" android:background="@drawable/input_field_bg" android:paddingStart="16dp" android:textColor="#FFFFFF" android:hint="Select date" android:textColorHint="#60FFFFFF" android:focusable="false" android:clickable="true" android:layout_marginBottom="20dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Site Address" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <EditText android:id="@+id/etAddress" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="2" android:background="@drawable/input_field_bg" android:padding="16dp" android:textColor="#FFFFFF" android:hint="Full address..." android:textColorHint="#60FFFFFF" android:gravity="top" android:layout_marginBottom="20dp"/>
+
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Problem Description" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <EditText android:id="@+id/etNotes" android:layout_width="match_parent" android:layout_height="wrap_content" android:minLines="3" android:background="@drawable/input_field_bg" android:padding="16dp" android:textColor="#FFFFFF" android:hint="Describe the issue..." android:textColorHint="#60FFFFFF" android:gravity="top" android:layout_marginBottom="20dp"/>
+
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minLines="2"
-                        android:background="@drawable/input_field_bg"
+                        android:orientation="vertical"
+                        android:background="#1AFFFFFF"
                         android:padding="16dp"
-                        android:textColor="#FFFFFF"
-                        android:hint="Full address..."
-                        android:textColorHint="#60FFFFFF"
-                        android:gravity="top"
-                        android:layout_marginBottom="20dp"/>
+                        android:layout_marginBottom="24dp"
+                        android:gravity="center">
+                        <TextView
+                            android:id="@+id/tvPriceDisplay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Enter size for estimate"
+                            android:textColor="#F5A327"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+                        <TextView
+                            android:id="@+id/tvTierDisplay"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="System Tier: N/A"
+                            android:textColor="#80FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
 
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Problem Description"
-                        android:textColor="#F5A327"
-                        android:textSize="11sp"
-                        android:textStyle="bold"
-                        android:layout_marginBottom="8dp"/>
+                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Payment Method" android:textColor="#F5A327" android:textSize="11sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+                    <RadioGroup android:id="@+id/rgServicePayment" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="16dp">
+                        <RadioButton android:id="@+id/rbServiceCOD" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Cash on Visit" android:textColor="#FFFFFF" android:buttonTint="#F5A327"/>
+                        <RadioButton android:id="@+id/rbServiceBank" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Bank Transfer (Advance)" android:textColor="#FFFFFF" android:buttonTint="#F5A327"/>
+                    </RadioGroup>
 
-                    <EditText
-                        android:id="@+id/etNotes"
+                    <LinearLayout
+                        android:id="@+id/layoutServiceBankDetails"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:minLines="3"
-                        android:background="@drawable/input_field_bg"
-                        android:padding="16dp"
-                        android:textColor="#FFFFFF"
-                        android:hint="Describe the issue..."
-                        android:textColorHint="#60FFFFFF"
-                        android:gravity="top"
-                        android:layout_marginBottom="28dp"/>
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        android:padding="12dp"
+                        android:layout_marginBottom="20dp"
+                        android:background="#1AFFFFFF">
+                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="Bank: HBL Pakistan\nIBAN: PK70HABA0000123456"
+                            android:textColor="#F5A327" android:textSize="12sp"/>
+                    </LinearLayout>
 
                     <Button
                         android:id="@+id/btnSubmitRequest"
@@ -147,6 +135,7 @@
 
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
+            <include layout="@layout/layout_loading" />
         </LinearLayout>
     </ScrollView>
 </androidx.constraintlayout.widget.ConstraintLayout>

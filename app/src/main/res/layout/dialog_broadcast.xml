@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="#00035B">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Broadcast Message"
+        android:textColor="#F5A327"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="16dp"/>
+
+    <EditText
+        android:id="@+id/etBroadcastTitle"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:background="@drawable/input_field_bg"
+        android:hint="Notification Title (e.g. 11/11 Sale)"
+        android:paddingStart="12dp"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#80FFFFFF"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etBroadcastMsg"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:background="@drawable/input_field_bg"
+        android:hint="Type your message here..."
+        android:gravity="top"
+        android:padding="12dp"
+        android:textColor="#FFFFFF"
+        android:textColorHint="#80FFFFFF"/>
+
+</LinearLayout>
