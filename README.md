@@ -7,7 +7,7 @@
 ![Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat&logo=android)
 ![Java](https://img.shields.io/badge/Language-Java-007396?style=flat&logo=java)
 ![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?style=flat&logo=firebase)
-![Status](https://img.shields.io/badge/Status-Active_Development-brightgreen)
+![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
 
 ---
 
