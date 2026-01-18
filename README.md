@@ -42,13 +42,7 @@ Smart Solar Solution aims to streamline the fragmented solar industry. Instead o
 | **Version Control** | Git & GitHub |
 
 ## 📸 Screenshots
-*(Add screenshots of your Login, Admin Panel, and Calculator screens here)*
 
-<div style="display: flex; flex-direction: row;">
-    <img src="placeholder_login.png" width="200" />
-    <img src="placeholder_admin.png" width="200" />
-    <img src="placeholder_home.png" width="200" />
-</div>
 
 ## 🚀 Installation & Setup
 1.  **Clone the repository**
