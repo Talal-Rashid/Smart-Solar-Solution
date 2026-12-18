@@ -1,85 +1,109 @@
-# ☀️ Smart Solar Solution
+# Smart Solar Solution
 
-**A sophisticated Engineering Decision Support System (EDSS) and multi-role marketplace designed to digitize the end-to-end solar installation lifecycle.**
+**An Engineering Decision Support System (EDSS) and multi-role marketplace for managing the solar installation lifecycle.**
 
-## 🛠️ Tech Stack
+Smart Solar Solution is an Android application designed to connect customers, solar equipment vendors, technicians, and administrators through a centralized platform. It combines automated solar system sizing, hardware procurement, order management, and installation coordination.
 
-![Android](https://img.shields.io/badge/Platform-Android-3DDC84?style=flat&logo=android)
-![Java](https://img.shields.io/badge/Language-Java-007396?style=flat&logo=java)
-![Firebase](https://img.shields.io/badge/Backend-Firebase-FFCA28?style=flat&logo=firebase)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen)
+## Key Features
 
----
+### 1. Engineering Decision Support System (EDSS)
 
-## 💡 Project Overview
+The application's core engineering module helps customers estimate solar system requirements.
 
-The **Smart Solar Solution** is a full-stack Android ecosystem that bridges the gap between complex renewable energy engineering and the average consumer. It replaces fragmented, manual processes with a centralized, data-driven platform for system sizing, hardware procurement, and technical installation management.
+- **Energy Consumption Analysis:** Calculate system requirements using estimated daily energy consumption.
+- **Peak Sun Hour (PSH) Calculations:** Use regional PSH values to estimate the required solar panel capacity.
+- **Solar Panel Estimation:** Calculate the approximate number of panels required.
+- **Battery Sizing:** Estimate battery capacity in ampere-hours (Ah).
+- **Inverter Selection:** Support different system configurations, including on-grid, off-grid, and hybrid systems.
 
-## 📱 Key Modules & Role-Based Workflows
+### 2. Multi-Role Marketplace
 
-### ⚡ Engineering Decision Support (Core Module)
+**Customer**
+- Access solar system sizing tools.
+- Browse solar equipment and product categories.
+- View product availability.
+- Place orders and track service requests.
 
-* **Solar Sizing Algorithm:** Automates system capacity requirements based on daily kWh consumption.
-* **Geographic PSH Integration:** Utilizes regional **Peak Sun Hour (PSH)** constants (avg. 4.0 for Pakistan) to calculate precise solar panel count and inverter ratings.
-* **Configuration Engine:** Automatically suggests battery AH capacity and inverter types (On-Grid/Off-Grid/Hybrid) based on user-defined energy topology.
+**Vendor**
+- Manage product listings, prices, and inventory.
+- Monitor incoming orders.
+- Manage order fulfillment.
 
-### 🔐 Multi-Role Ecosystem
+**Technician**
+- View assigned installation tasks.
+- Access customer site information.
+- Update delivery and installation statuses.
 
-#### 👤 Customer Interface
+**Administrator**
+- Review and approve vendor and technician registrations.
+- Manage platform users and marketplace operations.
+- Monitor order progression through its lifecycle.
+- Oversee transactional email notifications.
 
-* **Engineering Decision Support:** Direct access to the EDSS calculator and system sizing tools.
-* **Unified Marketplace:** Browse solar hardware with dynamic category filtering and real-time stock status.
-* **Order Tracking:** End-to-end visibility of hardware orders and service requests from payment to installation.
+### 3. Order Lifecycle Management
 
-#### 🏪 Vendor Dashboard
+A centralized order workflow coordinates the different participants in the purchasing and installation process.
 
-* **Inventory Management:** Specialized tools for hardware suppliers to manage product listings, pricing, and stock levels.
-* **Order Fulfillment:** Real-time monitoring of incoming hardware demands and logistics tracking.
-* **Vendor Analytics:** Oversite of store performance within the Smart Solar marketplace.
+The intended lifecycle includes:
 
-#### 🛠️ Technician Terminal
+`Pending → Warehouse → Assigned → Delivered → Installed`
 
-* **Field Service Management:** Interface for assigned engineers to view installation schedules and customer site coordinates.
-* **State Updates:** Direct capability to update terminal delivery status (Delivered/Installed) to trigger the final order lifecycle state.
+### 4. Notifications and Communication
 
-####  Admin Dashboard (Central Governance)
+- Email notifications through the JavaMail API.
+- Transactional communication for relevant account and order events.
 
-* **Security Gatekeeping:** Manual verification and approval flow for new vendors and technicians to ensure platform integrity.
-* **Order Lifecycle Control:** Centralized oversight of the **Order State Machine** (Pending → Warehouse → Assigned → Delivered).
-* **Communication Management:** Oversight of background SMTP services via **JavaMail API** for transactional notifications.
+## Technology Stack
 
-### 🛠 Administrative Governance
+| Component | Technology |
+|---|---|
+| Platform | Android |
+| Programming Language | Java |
+| UI | XML |
+| Backend | Firebase |
+| Database | Cloud Firestore |
+| Authentication | Firebase Authentication |
+| Cloud Messaging | Firebase Cloud Messaging |
+| Email | JavaMail API |
+| Development Environment | Android Studio |
 
-* **Security Gatekeeping:** Manual verification flow for new vendors and technicians to ensure platform integrity.
-* **Lifecycle Management:** Centralized oversight of the **Order State Machine** (Pending → Warehouse → Assigned → Delivered).
-* **Automated Communications:** Background SMTP service via **JavaMail API** for transactional notifications and account approvals.
+## Architecture and Implementation
 
-## 🏗️ System Architecture
+- **Cloud Database:** Firebase Cloud Firestore for application data and synchronization.
+- **Role-Based Access:** Separate application workflows for customers, vendors, technicians, and administrators.
+- **Order Management:** Centralized order-state handling across different user roles.
+- **Asynchronous Operations:** Background execution for network and database operations.
 
-* **Database Schema:** Denormalized **Firestore (NoSQL)** structure optimized for real-time synchronization and low-latency product filtering.
-* **State Management:** Implementation of a robust lifecycle to maintain data consistency across three distinct user roles.
-* **Asynchronous Networking:** Multi-threaded execution for networking tasks and database triggers to ensure a jank-free 60FPS UI experience.
+## Getting Started
 
-## 🚀 Installation & Configuration
+### Prerequisites
+- Android Studio
+- Android SDK
+- JDK compatible with the project's Gradle configuration
+- Firebase project
 
-1. **Clone the Repository**
-```bash
-git clone https://github.com/Talal-Rashid/Smart-Solar-Solution.git
+### Installation
 
-```
+1. Clone the repository:
 
+   ```bash
+   git clone https://github.com/Talal-Rashid/Smart-Solar-Solution.git
+   ```
 
-2. **Android Studio Setup**
-* Import the project and ensure **Gradle 8.0+** is configured.
+2. Open the project in Android Studio.
 
+3. Configure Firebase:
+   - Create or select a Firebase project.
+   - Register the Android application using its package name.
+   - Download the `google-services.json` configuration file.
+   - Place it in the appropriate app module directory.
 
-3. **Local Environment**
-* Minimum SDK: API 24 (Nougat)
-* Recommended: Android 12+ for optimal UI rendering.
+4. Ensure the project's Gradle dependencies and Android SDK configuration are available.
 
+5. Sync the Gradle project and run the application on an emulator or compatible Android device.
 
+## Project Status
 
----
+Completed academic Final Year Project.
 
-**Developed by Talal Rashid** *Software Engineering Student | Full Stack App Developer*
-
+The repository contains the implementation of a multi-role solar marketplace and engineering decision support application.
