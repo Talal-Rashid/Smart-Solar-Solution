@@ -1,5 +1,11 @@
 # Smart Solar Solution
 
+![Platform](https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)
+![Language](https://img.shields.io/badge/Language-Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white)
+![Backend](https://img.shields.io/badge/Backend-Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Database](https://img.shields.io/badge/Database-Cloud_Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Completed-2EA44F?style=for-the-badge)
+
 **An Engineering Decision Support System (EDSS) and multi-role marketplace for managing the solar installation lifecycle.**
 
 Smart Solar Solution is an Android application designed to connect customers, solar equipment vendors, technicians, and administrators through a centralized platform. It combines automated solar system sizing, hardware procurement, order management, and installation coordination.
